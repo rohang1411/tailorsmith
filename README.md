@@ -171,7 +171,7 @@ A job is named by its id or by any words that fit only one job: `tailorsmith pic
 - **Privacy.** Your workspace is ignored by git. Nothing leaves your computer except requests to job sites, what your agent reads, which goes to its provider, and what the [extras](docs/extras.md) you turn on send. Each of them says there what it gets. Keep secrets and confidential material out of the context folders.
 - **Job sites.** tailorsmith reads public pages and the public interfaces behind them, at a gentle pace, and leaves a site alone when it asks for that. Check that this suits the terms of the sites you use. Sites change: a board that can't be read is reported and never stops the others. For any job it can't read, use `tailorsmith add --jd`.
 - **Excel must be closed** on Windows while tailorsmith writes. If it was open, close it and run `tailorsmith sync`.
-- **The search takes a while.** It reads about 170 sites politely and stops after `max_minutes`. The next run goes on with the sites that waited longest. Sites that run on Workday sometimes answer "too many requests", above all on GitHub's shared machines, so it can take a few searches until all of them were read once.
+- **The search takes a while.** It reads about 170 sites politely and stops after `max_minutes`. The next run goes on with the sites that waited longest. About 60 of the companies use Workday, which may answer "too many requests". The search then waits, tries again, and leaves the rest for the next run.
 - **Updating.** `git pull && pip install -e .` Your workspace is not touched. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing

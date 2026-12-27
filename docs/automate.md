@@ -83,7 +83,7 @@ Then new jobs come in while your computer is off. Your workspace becomes a **pri
    ```
 5. On your computer: `git pull` before you work, commit and `git push` after it.
 
-Add `search` to `extras.alerts` in `config.yaml` to be told what each search found. A private repository on a free account has about 2,000 minutes a month; one search takes up to `search.max_minutes`. Scoring and tailoring stay with your agent. It can run on your computer, or as a [cloud scheduled task](https://code.claude.com/docs/en/routines) of Claude Code on the same private repository.
+Add `search` to `extras.alerts` in `config.yaml` to be told what each search found. A private repository on a free account has about 2,000 minutes a month; one search takes up to `search.max_minutes`. Workday, which about 60 of the built-in companies use, refuses most requests from GitHub's shared machines. The feeds still bring their early-career jobs, but run `tailorsmith search` on your own computer now and then to read those sites too. Scoring and tailoring stay with your agent. It can run on your computer, or as a [cloud scheduled task](https://code.claude.com/docs/en/routines) of Claude Code on the same private repository.
 
 ## What it costs
 
