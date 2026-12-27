@@ -3,8 +3,6 @@ from __future__ import annotations
 
 import json
 import re
-import threading
-import time
 from urllib.parse import quote, quote_plus
 
 from ..util import clean_text, iso, parse_time
@@ -182,19 +180,6 @@ def wd_req(bullets, path: str) -> str:
     return m.group(1) if m else path.rsplit("/", 1)[-1]
 
 
-_WD_LOCK = threading.Lock()
-_WD_LAST = [0.0]
-WD_GAP = 0.9   # seconds between any two Workday calls: it answers 429 to an address that reads many companies in a burst
-
-
-def _wd_wait():
-    with _WD_LOCK:
-        gap = time.monotonic() - _WD_LAST[0]
-        if gap < WD_GAP:
-            time.sleep(WD_GAP - gap)
-        _WD_LAST[0] = time.monotonic()
-
-
 class Workday:
     """Workday's career-site JSON (the same calls the site makes). 20 jobs per page, newest first."""
 
@@ -210,7 +195,6 @@ class Workday:
             hdr = {"Content-Type": "application/json"}
             if not b.get("plain"):
                 hdr.update({"Origin": origin, "Referer": f"{origin}/{b['site']}"})
-            _wd_wait()
             d = http.json("POST", base + "/jobs", json=body, headers=hdr)
             rows = need(d, "jobPostings")
             jobs = []
@@ -230,7 +214,6 @@ class Workday:
 
     def detail(self, b, http, job):
         path = job.get("_path") or "/job/" + job["url"].split("/job/", 1)[-1]
-        _wd_wait()
         d = http.json("GET", self._base(b) + path)
         info = need(d, "jobPostingInfo")
         locs = [info.get("location", "")] + list(info.get("additionalLocations") or [])

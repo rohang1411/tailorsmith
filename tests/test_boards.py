@@ -30,7 +30,6 @@ def test_ashby_lever_workable():
 
 
 def test_workday_stops_at_known_pages_and_reads_the_page(monkeypatch):
-    monkeypatch.setattr(ats, "WD_GAP", 0)
 
     def page(url, kw):
         o = kw["json"]["offset"]

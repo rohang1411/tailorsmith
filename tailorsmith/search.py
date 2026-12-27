@@ -195,6 +195,12 @@ class Search:
         return self.summary(reads)
 
     # ---- network
+    def _parallel(self, fn, items, slow) -> list:
+        """Run fn on every item. The slow ones share one queue (Workday), so they get one worker of their own and never hold up the rest."""
+        with ThreadPoolExecutor(max_workers=max(1, int(self.cfg.search["workers"]))) as ex, ThreadPoolExecutor(max_workers=1) as lane:
+            jobs = [(lane if slow(x) else ex).submit(fn, x) for x in items]
+            return [j.result() for j in jobs]
+
     def _read_boards(self, cos, store, known):
         todo = [(c, b, board_key(c["name"], b)) for c in cos for b in c["boards"] if b["type"] not in boards.NO_LIST]
         last = store.state["boards"]
@@ -215,8 +221,7 @@ class Search:
             return res
 
         log(f"Reading {len(todo)} job boards ...")
-        with ThreadPoolExecutor(max_workers=max(1, int(self.cfg.search["workers"]))) as ex:
-            reads = list(ex.map(one, todo))
+        reads = self._parallel(one, todo, lambda x: x[1]["type"] == "workday")
         for url in self.cfg.search["feeds"]:
             res = {"company": {"name": "feed"}, "board": {"type": "feed"}, "key": url, "jobs": [], "complete": False, "error": "", "skipped": False}
             try:
@@ -342,8 +347,7 @@ class Search:
                         j.pop(k, None)
         if need:
             log(f"Reading {len(need)} job descriptions ...")
-        with ThreadPoolExecutor(max_workers=max(1, int(self.cfg.search["workers"]))) as ex:
-            list(ex.map(one, need))
+        self._parallel(one, need, lambda j: "myworkdayjobs.com" in j["url"])
         self.http.stop_at = None
 
     # ---- results

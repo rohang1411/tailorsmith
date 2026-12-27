@@ -181,13 +181,18 @@ class OutOfTime(HttpError):
 FAST_HOSTS = {"boards-api.greenhouse.io": 0.12, "api.lever.co": 0.12, "api.ashbyhq.com": 0.12, "apply.workable.com": 0.25}
 
 
+# Workday says "too many requests" on and off to addresses that many people share, such as GitHub's machines: rest, ask again, and give up
+# after this many refusals in a row. Every other site is left alone at the first one.
+PATIENT, REST_SECONDS = {"workday": 5}, 20
+
+
 def _group(host: str) -> str:
     """Hosts that share one rate limit: every Workday company site counts as one."""
     return "workday" if host.endswith("myworkdayjobs.com") else host
 
 
 class Http:
-    """requests with retries, a polite gap per host, and a stop at the first 429 of a host group."""
+    """requests with retries and a polite gap per host. A host that answers 429 is left alone; see PATIENT for the one exception."""
 
     def __init__(self, min_interval: float = 1.0, timeout: float = 30.0):
         self.s = requests.Session()
@@ -198,6 +203,7 @@ class Http:
         self._locks: dict[str, threading.Lock] = {}
         self._glock = threading.Lock()
         self.blocked: set[str] = set()
+        self.strikes: dict[str, int] = {}
         self.count = 0
         self.stop_at: float | None = None   # wall-clock time after which no request starts
 
@@ -216,12 +222,15 @@ class Http:
         host = urlparse(url).netloc
         kw.setdefault("timeout", self.timeout)
         err: Exception | None = None
-        for attempt in range(retries + 1):
+        attempt = 0
+        while attempt <= retries:
             if self.stop_at and time.time() > self.stop_at:
                 raise OutOfTime(f"out of time before reading {host}")
             if _group(host) in self.blocked:
                 raise Throttled(f"{_group(host)} is rate-limited: left alone until the next search", 429)
             self._wait(host)
+            if self.stop_at and time.time() > self.stop_at or _group(host) in self.blocked:
+                continue            # the wait was long: look again
             try:
                 self.count += 1
                 r = self.s.request(method, url, **kw)
@@ -229,7 +238,13 @@ class Http:
                 err = HttpError(f"{type(e).__name__} from {host}: {str(e)[:160]}")
             else:
                 if r.status_code == 200:
+                    self.strikes.pop(_group(host), None)
                     return r
+                if r.status_code == 429 and _group(host) in PATIENT:
+                    n = self.strikes[_group(host)] = self.strikes.get(_group(host), 0) + 1
+                    if n < PATIENT[_group(host)]:
+                        self._last[_group(host)] = time.monotonic() + REST_SECONDS      # nobody asks before that
+                        continue
                 if r.status_code == 429:
                     self.blocked.add(_group(host))
                     raise Throttled(f"HTTP 429 from {host}: left alone until the next search", 429)
@@ -238,6 +253,7 @@ class Http:
                     break
             if attempt < retries:
                 time.sleep(min(2 ** attempt * 1.5, 10))
+            attempt += 1
         raise err
 
     def get(self, url, **kw):

@@ -195,6 +195,29 @@ def test_a_site_that_says_too_many_requests_rests_for_a_while(ws, monkeypatch):
     assert http.blocked == set() and store.state["resting"] == {}
 
 
+def test_workday_gets_time_to_calm_down_and_others_do_not(monkeypatch):
+    from tailorsmith import util
+    now, answers, asked = [1000.0], [], []
+    monkeypatch.setattr(util.time, "sleep", lambda s: now.__setitem__(0, now[0] + s))
+    monkeypatch.setattr(util.time, "monotonic", lambda: now[0])
+
+    class R:
+        def __init__(self, code):
+            self.status_code = code
+    http = util.Http()
+    monkeypatch.setattr(http.s, "request", lambda m, u, **k: (asked.append(now[0]), R(answers.pop(0)))[1])
+    answers[:] = [429, 429, 200]
+    assert http.get("https://a.wd1.myworkdayjobs.com/x").status_code == 200 and asked[1] - asked[0] >= 20
+    answers[:] = [429] * 5
+    with pytest.raises(util.Throttled):
+        http.get("https://b.wd1.myworkdayjobs.com/x")
+    assert not answers and http.blocked == {"workday"}
+    answers[:] = [429, 200]
+    with pytest.raises(util.Throttled):
+        http.get("https://other.com/x")
+    assert len(answers) == 1
+
+
 def test_all_workday_sites_share_one_queue(monkeypatch):
     from tailorsmith import util
     slept, http = [], util.Http(min_interval=1.0)
