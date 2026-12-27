@@ -19,6 +19,7 @@ from .store import NEW, Store
 from .util import Http, OutOfTime, Throttled, iso, log, now_utc, parse_time
 
 RECORD = ("id", "company", "title", "locations", "posted", "url", "req_id", "team", "remote", "feed_sponsorship", "undated")
+REST_MINUTES = 20      # how long a site that said "too many requests" is left alone, also by the next search
 MAX_TRIES = 3          # times a job page is tried before the job is listed without its text
 
 
@@ -169,6 +170,8 @@ class Search:
         changed = store.state.get("filters") != self.cfg.fingerprint()
         known = set(store.jobs) if changed else store.known()
         cos = companies(self.cfg, self.only)
+        resting = {g: t for g, t in store.state.get("resting", {}).items() if (parse_time(t) or self.now) > self.now}
+        self.http.blocked = set(resting)
         reads = self._read_boards(cos, store, known)
         fresh = self._collect(reads, cos, store, known)
         self.reader = None if dry else firecrawl.Reader(self.cfg, self.http, store.state)      # a dry run spends nothing
@@ -182,6 +185,7 @@ class Search:
             self._judge(fresh, store)
             self._closed(reads, store)
             self._estimates(store)
+            store.state["resting"] = {g: resting.get(g) or iso(now_utc() + dt.timedelta(minutes=REST_MINUTES)) for g in self.http.blocked}
             self.reader.save(store.state)
             if self.reader.error:
                 self.problems.append(f"Firecrawl: {self.reader.error}")

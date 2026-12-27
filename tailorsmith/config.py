@@ -4,6 +4,7 @@ Relative paths are read from the folder that holds config.yaml, so a workspace c
 """
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -88,7 +89,7 @@ def _country(v) -> str:
 
 class Config:
     def __init__(self, path: Path, raw: dict):
-        self.file, self.home, self.raw = path, path.parent, _merge(DEFAULTS, raw)
+        self.file, self.home, self.raw = path, path.parent, _merge(copy.deepcopy(DEFAULTS), raw)
         self.search, self.tracker, self.tailoring, self.extras, self.agent = (self.raw[k] for k in ("search", "tracker", "tailoring", "extras", "agent"))
         self._check()
 

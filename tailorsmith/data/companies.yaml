@@ -240,8 +240,6 @@ companies:
     boards: [{type: ashby, slug: perplexity}]
   - name: Cohere
     boards: [{type: ashby, slug: cohere}]
-  - name: xAI
-    boards: [{type: greenhouse, slug: xai, light: true}]
   - name: JPMorgan Chase
     also_called: [JP Morgan Chase, JPMorgan]
     boards: [{type: oracle, host: jpmc.fa.oraclecloud.com, site: CX_1001}]

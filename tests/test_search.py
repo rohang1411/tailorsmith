@@ -175,3 +175,30 @@ def test_scores(ws, tmp_path):
     r = store.jobs["gh-acme-1"]
     assert msg.startswith("Saved 1") and msg.count("NOT SAVED") == 2 and r["gaps"] == ["Go", "Rust"] and "2030-01-02" in r["flags"][0]
     assert [x["id"] for x in score.waiting(store, cfg)] == ["feed-f2"]
+
+
+def test_a_site_that_says_too_many_requests_rests_for_a_while(ws, monkeypatch):
+    cfg, store, table = ws
+    http = FakeHttp(table)
+    monkeypatch.setattr(search, "Http", lambda *a, **k: http)
+    s = Search(cfg)
+    s.http = http
+    real = s._read_boards
+    s._read_boards = lambda *a: (http.blocked.add("workday"), real(*a))[1]
+    s.run(store)
+    assert "workday" in store.state["resting"]
+    Search(cfg).run(store)
+    assert http.blocked == {"workday"}
+    with store.edit():
+        store.state["resting"]["workday"] = days_ago(1)
+    Search(cfg).run(store)
+    assert http.blocked == set() and store.state["resting"] == {}
+
+
+def test_all_workday_sites_share_one_queue(monkeypatch):
+    from tailorsmith import util
+    slept, http = [], util.Http(min_interval=1.0)
+    monkeypatch.setattr(util.time, "sleep", slept.append)
+    for h in ("a.wd1.myworkdayjobs.com", "b.wd5.myworkdayjobs.com", "jobs.other.com"):
+        http._wait(h)
+    assert len(slept) == 1 and slept[0] > 0.9

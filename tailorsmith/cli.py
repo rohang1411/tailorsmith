@@ -103,7 +103,7 @@ def c_search(a):
     if r["waiting"] or r["no_text"]:
         print(f"{r['waiting']} new jobs wait for the next search to be read; {r['no_text']} gave no readable description.")
     if r["boards_later"]:
-        print(f"{r['boards_later']} boards were left for the next search (time or rate limit). Run `tailorsmith search` again to go on.")
+        print(f"{r['boards_later']} boards were left for the next search (time or rate limit). Run `tailorsmith search` again in 20 minutes or later to go on.")
     for p in r["failed"][:8]:
         print(f"  could not read: {p}")
     if len(r["failed"]) > 8:

@@ -202,6 +202,7 @@ class Http:
         self.stop_at: float | None = None   # wall-clock time after which no request starts
 
     def _wait(self, host: str):
+        host = _group(host)         # Workday answers 429 to an address that asks many of its company sites at once, so they share one queue
         with self._glock:
             lock = self._locks.setdefault(host, threading.Lock())
         with lock:
