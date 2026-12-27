@@ -19,6 +19,7 @@ The tests need no network. The tailoring tests need `pdflatex` and are skipped w
 | The search | `tailorsmith/search.py`, `tailorsmith/rank.py`, `tailorsmith/store.py` (files and lock) |
 | Tracker | `tailorsmith/sheets/` |
 | Tailoring | `tailorsmith/tailor/`: `latex.py` (parts, edits, measuring), `keywords.py` (matching, bank), `evidence.py` (your files), `check.py` (the flags), `run.py` (run folder, finish) |
+| Optional extras | `tailorsmith/extras.py` (list and test), `tailorsmith/keys.py`, `tailorsmith/boards/firecrawl.py`, `tailorsmith/notify.py`, `tailorsmith/inbox.py`. Each must stay off without its key, and nothing else may depend on it |
 | Agents | `tailorsmith/prompts/`, `tailorsmith/agent.py`, `AGENTS.md` |
 
 ## Rules for a change

@@ -75,6 +75,14 @@ tailoring:
     per_day: 3
     min_score: 4.0
 
+# ---------------------------------------------------------------- optional extras. Each one is off until its key is in keys.env (docs/extras.md)
+extras:
+  firecrawl_per_day: 30                 # pages read through Firecrawl in a day, at most. A free account has 1,000 a month
+  alerts: [scores, resumes, problems]   # what to tell you by ntfy, Telegram or email: search, scores, resumes, problems
+  alert_min_score: 4.0                  # "scores" tells you about new jobs with at least this score
+  send_resume: false                    # true: attach the finished PDF to Telegram and email alerts
+  mark_applied: false                   # true: `tailorsmith daily` reads your inbox for application confirmations and sets Status to Applied
+
 # ---------------------------------------------------------------- your agent (only for `tailorsmith run` and `tailorsmith daily`)
 agent:
   command: ""

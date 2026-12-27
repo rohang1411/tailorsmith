@@ -11,7 +11,7 @@ tailorsmith runs on your computer, on your files. You can use it from the comman
  public feeds  visa, degree  Sheet                                job's words mistakes
 ```
 
-It stops at the saved resume. It never applies, never messages anyone, and never sends your files anywhere except to the agent you choose.
+It stops at the saved resume. It never applies and never writes to anyone but you. Your files stay on your computer, except for what the agent you choose reads and the optional services you turn on yourself.
 
 ## Quick start
 
@@ -89,6 +89,21 @@ paths:
 
 [docs/files.md](docs/files.md) explains each file, which one wins when two disagree, and the few LaTeX macros the resume needs. `examples/jordan-avery` shows all of them filled in for a made-up person.
 
+## The full suite (optional)
+
+Everything above works with no account except your agent's. These extras make it better, each is off until you set it up, and each can be left out:
+
+| Extra | What you get | You need | Without it |
+|---|---|---|---|
+| [Firecrawl](docs/extras.md#firecrawl) | the text of job pages that only open in a browser | a free account (1,000 pages a month) | those jobs are listed with a note, and you paste the text |
+| [ntfy](docs/extras.md#ntfy), [Telegram](docs/extras.md#telegram) or [email](docs/extras.md#email) | a message for each good match and each finished resume | ntfy: only its app. Telegram: a bot. Email: an app password | look at the tracker |
+| [Inbox check](docs/extras.md#applications-found-in-your-inbox) | jobs you applied to are marked Applied from the confirmation emails | the same app password | set Status yourself |
+| [Google Sheet](docs/google-sheet.md) | the tracker online, also on your phone | a Google account | the Excel file |
+| [Resumes in the cloud](docs/extras.md#resumes-in-google-drive-dropbox-or-onedrive) | finished PDFs on every device | the Drive, Dropbox or OneDrive app | a folder on your computer |
+| [Schedule](docs/automate.md) | all of it every morning, on your computer or on GitHub's | an agent command, or a private GitHub repository | run the commands yourself |
+
+`tailorsmith extras` shows which are on, `tailorsmith extras --test` tries them. Or tell your agent "set up the extras" and it takes you through the ones you want.
+
 ## Settings
 
 Everything is in one commented file, `workspace/config.yaml`. The ones you will want first:
@@ -103,6 +118,7 @@ Everything is in one commented file, `workspace/config.yaml`. The ones you will 
 | `search.companies` | more companies. `tailorsmith board <careers page link>` prints the entry |
 | `tracker.excel`, `tracker.google_sheet` | one or both. [Google Sheet setup](docs/google-sheet.md) takes about 5 minutes |
 | `tailoring` | pages, line limits, folder and file names, automatic picks |
+| `extras` | what to be told about, and limits for the [optional extras](docs/extras.md) |
 
 A changed filter is applied to the stored jobs at the next search. Every dropped job is listed on the **Dropped** tab with the rule and the sentence behind it. Tick **Restore** if the rule was wrong. A job that a rule cannot judge is kept, with a note in **Check first**.
 
@@ -144,14 +160,16 @@ Lines for Codex and Gemini are in the file and in [docs/automate.md](docs/automa
 | `tailorsmith start`, `resume match`, `try`, `build`, `check`, `review`, `finish`, `release` | the steps of one tailored resume |
 | `tailorsmith find <words>` | search your own files for proof |
 | `tailorsmith board <link>` | the settings entry for a company's careers page |
+| `tailorsmith extras [--test]` | the optional extras: which are on, and do they work |
+| `tailorsmith applied [--save]` | find application confirmations in your inbox (optional) |
 | `tailorsmith prompt <step>`, `tailorsmith run <step>`, `tailorsmith daily` | work with an agent |
 
 A job is named by its id or by any words that fit only one job: `tailorsmith pick tidepool backend`. `tailorsmith <command> --help` shows the rest.
 
 ## Good to know
 
-- **Privacy.** Your workspace is ignored by git. Nothing leaves your computer except requests to job sites, your own Google Sheet if you turn it on, and what your agent reads, which goes to its provider. Keep secrets and confidential material out of the context folders.
-- **Job sites.** tailorsmith reads public pages and the public interfaces behind them, at a gentle pace, and leaves a site alone until the next search when it asks for that. Check that this suits the terms of the sites you use. Sites change: a board that can't be read is reported and never stops the others. For any job it can't read, use `tailorsmith add --jd`.
+- **Privacy.** Your workspace is ignored by git. Nothing leaves your computer except requests to job sites, what your agent reads, which goes to its provider, and what the [extras](docs/extras.md) you turn on send. Each of them says there what it gets. Keep secrets and confidential material out of the context folders.
+- **Job sites.** tailorsmith reads public pages and the public interfaces behind them, at a gentle pace, and leaves a site alone when it asks for that. Check that this suits the terms of the sites you use. Sites change: a board that can't be read is reported and never stops the others. For any job it can't read, use `tailorsmith add --jd`.
 - **Excel must be closed** on Windows while tailorsmith writes. If it was open, close it and run `tailorsmith sync`.
 - **The search takes a while.** It reads about 170 sites politely and stops after `max_minutes`. The next run goes on with the sites that waited longest.
 - **Updating.** `git pull && pip install -e .` Your workspace is not touched. See [CHANGELOG.md](CHANGELOG.md).

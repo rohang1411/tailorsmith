@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, config, rank
+from . import __version__, config, notify, rank
 from .store import NEW, PICKED, SKIPPED, STATUSES, TAILORED, TAILORING, Store
 from .util import age_days, log, now_utc, parse_time, read_text
 
@@ -91,6 +91,9 @@ def c_search(a):
     if not a.dry_run:
         with store.edit():
             res = _sync(store, cfg)
+        notify.search(cfg, r["found"])
+        if res["failed"] or len(r["failed"]) > r["boards"]:       # single boards fail now and then; most of them, or the tracker, is news
+            notify.send(cfg, "problems", "The search had problems", "\n".join([*res["failed"], *r["failed"]][:8]))
     if a.json:
         print(json.dumps({**r, "found": [{k: v for k, v in x.items() if not k.startswith("_")} for x in r["found"]]}, indent=1))
         return
@@ -170,6 +173,7 @@ def c_score(a):
         return
     with store.edit():
         msg = score.take(store, a.file)
+        notify.scores(cfg, store)
         _sync(store, cfg)
     print(msg + f"\n{len(score.waiting(store, cfg))} job(s) still unscored.")
     if "NOT SAVED" in msg:
@@ -320,7 +324,35 @@ def c_finish(a):
     r = run.finish(cfg, store, a.job, force=a.force)
     with store.edit():
         _sync(store, cfg)
+    notify.resume(cfg, r["rec"], r["pdf"])
     print(f"DONE {r['rec']['company']}, {r['rec']['title']}: keyword match {r['rec']['match_before']}% before, {r['rec']['match_after']}% after\nResume: {r['pdf']}\nReview: {r['folder'] / 'review.md'}\n{r['bank']}")
+
+
+# ---------------------------------------------------------------- optional extras
+def c_extras(a):
+    from . import extras
+    cfg = _config(a)
+    if not a.test:
+        print(extras.show(cfg))
+        return 0
+    text, bad = extras.test(cfg)
+    print(text)
+    return 1 if bad else 0
+
+
+def c_applied(a):
+    from . import inbox
+    cfg = _config(a)
+    store = Store(cfg)
+    messages = inbox.fetch(cfg, a.days)
+    with store.edit():
+        _sync(store, cfg)
+        lines = inbox.run(store, messages, a.save)
+        if a.save:
+            _sync(store, cfg)
+    print("\n".join(lines) or "No new application confirmations.")
+    if lines and not a.save:
+        print("\nNothing was changed. Add --save to set the clear ones to Applied.")
 
 
 # ---------------------------------------------------------------- with an agent
@@ -352,6 +384,7 @@ def _tailor_each(cfg, store, jobs) -> int:
             print(f"DONE {r['company']}, {r['title']}: {r.get('match_before')}% to {r.get('match_after')}%  {r.get('resume', '')}")
         else:
             failed += 1
+            notify.send(cfg, "problems", f"Not finished: {r['company']}, {r['title']}", f"The agent stopped before the resume was saved (exit code {code}). Run it again to carry on.")
             print(f"NOT FINISHED {r['company']}, {r['title']} (status {r.get('status')}, agent exit code {code}). The log is in {cfg.data / 'logs'}. Run it again to carry on.")
     return 1 if failed else 0
 
@@ -362,6 +395,13 @@ def c_daily(a):
     cfg = _config(a)
     a.full, a.only, a.dry_run, a.max_minutes, a.json = False, None, False, None, False
     c_search(a)
+    if cfg.extras["mark_applied"]:
+        a.days, a.save = 14, True
+        try:
+            c_applied(a)
+        except SystemExit as e:
+            notify.send(cfg, "problems", "Your inbox could not be read", str(e))
+            print(f"WARNING {e}")
     if not cfg.agent["command"]:
         print("\nagent.command is empty in config.yaml, so scoring and tailoring wait for you.")
         return 0
@@ -432,6 +472,9 @@ def parser() -> argparse.ArgumentParser:
     add("release", c_release, "stop a run without a resume", ("job", {}), ("reason", {}), ("--skip", {**flag, "help": "and do not offer the job again"}))
     add("board", c_board, "find the settings entry for a company's careers page", ("url", {}), ("--name", {"default": "Company"}))
     add("run", c_run, "let your agent do a step (needs agent.command)", ("step", {"choices": ["setup", "score", "tailor"]}), ("job", {"nargs": "*", "help": "tailor: these jobs (default: every picked one)"}), ("--limit", {"type": int}))
+    add("extras", c_extras, "the optional services: which are on, what each one adds", ("--test", {**flag, "help": "try every one that is on, and send yourself a test alert"}))
+    add("applied", c_applied, "find application confirmations in your inbox (optional, needs the email keys)", ("--save", {**flag, "help": "set the clear matches to Applied"}),
+        ("--days", {"type": int, "default": 30, "help": "how far back to look (default 30)"}))
     add("daily", c_daily, "search, score, then tailor every picked job (for a daily schedule)")
     return P
 

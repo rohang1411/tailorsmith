@@ -17,6 +17,8 @@ Workspace: `{{WORKSPACE}}`. Settings: `{{CONFIG}}`. Their raw material: {{CONTEX
 
 Read `{{CONFIG}}`; its comments explain every line. Ask the person which kinds of jobs, level, years of full-time experience, degree, countries or cities, remote, work authorization in each country, companies to leave out, where finished resumes should go, and whether they want Excel, a Google Sheet (docs/google-sheet.md) or both. If they already keep notes in other folders, add those folders under `paths.context` instead of copying files. Edit the file, keep its comments, then run `tailorsmith doctor`.
 
+Then run `tailorsmith extras` and say in two or three sentences what the optional extras add: pages that need a browser (Firecrawl), alerts on the phone, applied jobs found in the inbox, a daily schedule. **Everything works without them**, so ask once which they want, now or later, and go on. For each one they want, follow its part of `docs/extras.md` in the tailorsmith folder. They create the accounts and type the keys into `{{WORKSPACE}}/keys.env` themselves: never ask for a key in the chat, and never open that file. Finish with `tailorsmith extras --test`.
+
 ## 2. Read everything
 
 List the files in the context folders and read each one completely, in parts when it is long. If there is nothing there, ask for their current resume and for a few paragraphs on each job and project: what it was, what they did themselves, with what, for whom, and what changed because of it.

@@ -30,7 +30,11 @@ def test_every_command_and_link_exists(path):
         for o in re.findall(r"--[a-z-]+", rest):
             assert o in opts, f"{path.name}: tailorsmith {name} {o}"
     for link in re.findall(r"\]\((?!https?://|#)([^)]+)\)", text):
-        assert (path.parent / link).exists(), f"{path.name}: {link}"
+        file, _, part = link.partition("#")
+        assert (path.parent / file).exists(), f"{path.name}: {link}"
+        if part:
+            heads = re.findall(r"(?m)^#+ (.+)$", (path.parent / file).read_text(encoding="utf-8"))
+            assert part in {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in heads}, f"{path.name}: {link}"
 
 
 def test_the_config_template_matches_the_defaults(make):
@@ -76,3 +80,10 @@ def test_init_then_doctor_says_what_is_missing(tmp_path, capsys, monkeypatch):
     out = capsys.readouterr().out
     assert "[FIX] master resume" in out and "[FIX] match_profile" in out and "[ok] declarations" in out
     assert main(["list"]) == 0
+
+
+def test_the_github_workflow_in_the_docs_is_valid():
+    text = (ROOT / "docs/automate.md").read_text(encoding="utf-8")
+    w = yaml.safe_load(re.search(r"(?s)```yaml\n(   name: search.*?)```", text).group(1))
+    keys = set(re.findall(r"(?m)^([A-Z_]+)=", (PKG / "templates/keys.env").read_text(encoding="utf-8")))
+    assert set(w["jobs"]["search"]["env"]) == keys and any("search" in s.get("run", "") for s in w["jobs"]["search"]["steps"])

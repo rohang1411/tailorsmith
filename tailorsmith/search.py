@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 import yaml
 
 from . import boards, rank
-from .boards import Ctx, board_key, links
+from .boards import Ctx, board_key, firecrawl, links
 from .config import DATA, ConfigError
 from .filters import DROP, KEEP, MISMATCH, REVIEW, Filter
 from .store import NEW, Store
@@ -159,6 +159,7 @@ class Search:
         self.cutoff = self.now - dt.timedelta(days=float(cfg.search["max_age_days"]))
         self.count = dict.fromkeys(("listed", "new", "keep", "review", "drop", "other_role", "elsewhere", "too_old", "copies", "no_text", "waiting"), 0)
         self.problems: list[str] = []
+        self.reader = None          # the optional browser reader
 
     def left(self) -> float:
         return self.budget - (time.time() - self.t0)
@@ -170,6 +171,7 @@ class Search:
         cos = companies(self.cfg, self.only)
         reads = self._read_boards(cos, store, known)
         fresh = self._collect(reads, cos, store, known)
+        self.reader = None if dry else firecrawl.Reader(self.cfg, self.http, store.state)      # a dry run spends nothing
         self._details(fresh, store)
         if dry:
             self._judge(fresh, store, dry=True)
@@ -180,6 +182,9 @@ class Search:
             self._judge(fresh, store)
             self._closed(reads, store)
             self._estimates(store)
+            self.reader.save(store.state)
+            if self.reader.error:
+                self.problems.append(f"Firecrawl: {self.reader.error}")
             store.state["filters"] = self.cfg.fingerprint()
             store.state["last_search"] = iso(self.now)
             store.trim()
@@ -314,9 +319,23 @@ class Search:
                 j["tries"] = j.get("tries", 0) + 1
             except (Throttled, OutOfTime):
                 j["_waiting"] = True
+                return
             except Exception as e:
                 j["tries"] = j.get("tries", 0) + 1
                 j["_error"] = f"{type(e).__name__}: {str(e)[:120]}"
+                if getattr(e, "status", 0) in firecrawl.REFUSED:
+                    return
+            if self.reader and self.reader.on and not j.get("fc") and (firecrawl.looks_empty(j.get("jd")) or j.get("_short") and j.get("_error")):
+                j["fc"] = True          # once per job, whatever comes back
+                try:
+                    text, _ = self.reader.read(j["url"])
+                except OutOfTime:
+                    j.pop("fc")
+                    return
+                if text:
+                    j["jd"] = text
+                    for k in ("_short", "_error"):
+                        j.pop(k, None)
         if need:
             log(f"Reading {len(need)} job descriptions ...")
         with ThreadPoolExecutor(max_workers=max(1, int(self.cfg.search["workers"]))) as ex:
@@ -330,7 +349,7 @@ class Search:
         rec = {k: j[k] for k in RECORD if j.get(k)}
         rec.setdefault("locations", [])
         rec.update(outcome=d.outcome, flags=d.flags, first_seen=j.get("first_seen") or iso(self.now), last_listed=iso(self.now))
-        rec.update({k: v for k, v in (("rule", d.rule), ("evidence", d.evidence), ("entry", d.entry), ("tries", j.get("tries")), ("has_text", bool(jd))) if v})
+        rec.update({k: v for k, v in (("rule", d.rule), ("evidence", d.evidence), ("entry", d.entry), ("tries", j.get("tries")), ("fc", j.get("fc")), ("has_text", bool(jd))) if v})
         return rec
 
     def _judge(self, jobs, store, dry=False):
@@ -343,7 +362,7 @@ class Search:
         found = []
         for j in jobs:
             jd = j.get("jd") or ""
-            if len(jd) < 200 or j.get("_short") and (j.get("_waiting") or j.get("_error")):
+            if len(jd) < 200 or firecrawl.is_shell(jd) or j.get("_short") and (j.get("_waiting") or j.get("_error")):
                 jd = ""         # nothing, or only the teaser from the list: the rules need the whole text
             t = parse_time(j.get("posted"))
             if t and t < self.cutoff and j["id"] not in store.jobs:      # the page gave the real date
@@ -453,18 +472,26 @@ def add(store, cfg, url="", jd="", company="", title="", location="") -> dict:
     """Record one job you found yourself. The filters only flag it: you chose it, so it is never dropped."""
     s = Search(cfg)
     j = {"id": "", "company": company, "title": title, "locations": [location] if location else [], "url": url, "jd": jd, "posted": None}
+    reader = firecrawl.Reader(cfg, Http(), store.state)
     if url and not jd:
+        err, r = None, {}
         try:
             r = links.resolve(url, Http(), company)
         except Exception as e:
-            raise SystemExit(f"Could not read {url} ({e}).\nSave the job description as a text file and run:\n"
+            err = e
+        if reader.on and firecrawl.looks_empty(r.get("jd")) and getattr(err, "status", 0) not in firecrawl.REFUSED:
+            text, name = reader.read(url)
+            if text:
+                r, err = {**r, "jd": text, "title": name or r.get("title", "")}, None
+        if err:
+            raise SystemExit(f"Could not read {url} ({err}).\nSave the job description as a text file and run:\n"
                              "  tailorsmith add <url> --jd job.txt --company NAME --title TITLE")
         j.update({k: v for k, v in r.items() if v and not (k in ("company", "title") and j[k])})
     j["id"] = (id_from_url(url, host_prefixes(companies(cfg))) if url else "") or j["id"] or "own-" + re.sub(r"[^a-z0-9]+", "-", f"{company} {title}".lower()).strip("-")[:60]
     if not j["company"] or not j["title"]:
         raise SystemExit("The page does not say which company or title this is. Add --company and --title.")
     if len(j.get("jd") or "") < 200:
-        raise SystemExit("The page gave no job description (it may need a browser). Copy the text into a file and add --jd job.txt.")
+        raise SystemExit("The page gave no job description (it may need a browser; docs/extras.md has an optional reader for that). Copy the text into a file and add --jd job.txt.")
     with store.edit():
         rec = s.judge(j, j["jd"])
         if rec["outcome"] in (DROP, MISMATCH):
@@ -476,5 +503,6 @@ def add(store, cfg, url="", jd="", company="", title="", location="") -> dict:
         store.jobs[j["id"]] = rec
         store.seen.pop(j["id"], None)
         store.write_jd(j["id"], j["jd"])
+        reader.save(store.state)
         rec["est"] = rank.estimate(j["jd"], rank.profile_skills(cfg))
     return rec

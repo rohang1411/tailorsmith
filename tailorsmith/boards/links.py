@@ -67,6 +67,18 @@ def resolve(url: str, http, company: str = "") -> dict:
                 return _job(f"wd-{tenant}", info.get("jobReqId") or m.group(2).rsplit("_", 1)[-1], company, info.get("title"),
                             [info.get("location", "")] + list(info.get("additionalLocations") or []), info.get("startDate"),
                             info.get("externalUrl") or url, clean_text(info.get("jobDescription")), info.get("jobReqId"))
+        if host.endswith("oraclecloud.com"):
+            m = re.search(r"/sites/([\w-]+)/job/(\d+)", path)
+            if m:
+                site = m.group(1)
+                if not re.fullmatch(r"CX(_\d+)?", site):       # a site with a name: its page says which number is behind it
+                    n = re.search(r"siteNumber[^A-Za-z]{1,12}(CX(?:_\d+)?)\b", http.get(url).text)
+                    site = n.group(1) if n else site
+                d = http.json("GET", f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all&onlyData=true&finder=ById;Id=%22{m.group(2)}%22,siteNumber={site}")
+                it = (d.get("items") or [None])[0]
+                if it:
+                    return _job(f"orc-{host.split('.')[0]}", m.group(2), company, it.get("Title"), [it.get("PrimaryLocation", "")], it.get("ExternalPostedStartDate"), url,
+                                "\n\n".join(clean_text(it.get(k)) for k in ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr")))
         if "smartrecruiters.com" in host:
             parts = [p for p in path.split("/") if p]
             if len(parts) >= 2:

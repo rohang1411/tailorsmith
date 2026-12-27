@@ -40,9 +40,11 @@ DEFAULTS = {
         "pages": 1, "folder": "{company}/{title} ({id})", "file_name": "{name}_Resume", "summary_lines": 3, "bullet_lines": 2, "skills_row_lines": 1,
         "builds": 4, "build_sections": ["Projects"], "auto": {"enabled": False, "per_day": 3, "min_score": 4.0},
     },
+    "extras": {"firecrawl_per_day": 30, "alerts": ["scores", "resumes", "problems"], "alert_min_score": 4.0, "send_resume": False, "mark_applied": False},
     "agent": {"command": "", "timeout_minutes": 60, "scores_per_run": 20},
 }
 LEVELS = ("intern", "entry", "mid", "senior", "staff", "manager")
+ALERTS = ("search", "scores", "resumes", "problems")
 AUTH = ("citizen", "permanent_resident", "no_sponsorship_needed", "needs_sponsorship")
 
 
@@ -87,7 +89,7 @@ def _country(v) -> str:
 class Config:
     def __init__(self, path: Path, raw: dict):
         self.file, self.home, self.raw = path, path.parent, _merge(DEFAULTS, raw)
-        self.search, self.tracker, self.tailoring, self.agent = (self.raw[k] for k in ("search", "tracker", "tailoring", "agent"))
+        self.search, self.tracker, self.tailoring, self.extras, self.agent = (self.raw[k] for k in ("search", "tracker", "tailoring", "extras", "agent"))
         self._check()
 
     # ---- paths
@@ -174,6 +176,9 @@ class Config:
         for k in ("years_experience", "max_age_days", "max_minutes", "max_job_pages", "workers"):
             if not isinstance(s[k], (int, float)) or isinstance(s[k], bool) or s[k] < 0:
                 raise ConfigError(f"config.yaml: search.{k} must be a number")
+        x = self.extras["alerts"]
+        if not isinstance(x, list) or [a for a in x if a not in ALERTS]:
+            raise ConfigError(f"config.yaml: extras.alerts is {x!r}. Give a list with any of: {', '.join(ALERTS)}")
         known = yaml.safe_load((DATA / "places.yaml").read_text(encoding="utf-8"))
         bad = [c for c in self.countries if c not in known and c not in {_country(k) for k in s["extra_places"]}]
         if bad:

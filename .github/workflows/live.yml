@@ -1,0 +1,34 @@
+# Reads the real career sites, to see which ones changed. Never fails for a single site: the result is in the run's log.
+name: live sites
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tailorsmith/boards/**", "tailorsmith/data/companies.yaml", ".github/workflows/live.yml"]
+concurrency: live
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install ".[google]"
+      - run: cd "$RUNNER_TEMP" && tailorsmith init w && tailorsmith --config w search --max-minutes 12 --json > out.json; tail -c 300 out.json
+      - run: |
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import json, re
+          t = open("out.json").read()
+          r = json.loads(t[t.index("\n{") + 1:])
+          print({k: v for k, v in r.items() if k not in ("found", "failed", "later")})
+          print(f"{len(r['failed'])} could not be read:", *r["failed"], sep="\n  ")
+          print("left for the next search:", ", ".join(r["later"]))
+          PY
+          tailorsmith --config w list --limit 15
+          ls -la w/data
+      - name: the alert channel that needs no account
+        run: cd "$RUNNER_TEMP" && NTFY_TOPIC="tailorsmith-ci-$RANDOM$RANDOM$RANDOM" tailorsmith --config w extras --test

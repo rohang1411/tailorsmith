@@ -6,6 +6,7 @@ Everything about you lives in one folder, the workspace. `tailorsmith init` crea
 workspace/
   config.yaml               settings
   context/                  raw material about your work (or list your own folders in config.yaml)
+  keys.env                  keys of the optional extras (extras.md). Leave it empty if you use none
   profile/
     resume.tex              the master resume: one page, the start of every tailored one
     declarations.md         what is true, and what must never be claimed

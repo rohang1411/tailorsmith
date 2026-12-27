@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GENERIC = {
-    "e-mail address": r"[\w.+-]+@(?!example\.(?:com|org)\b)(?!users\.noreply\.github\.com\b)(?!anthropic\.com\b)[\w-]+\.[a-zA-Z]{2,}\b",
+    "e-mail address": r"(?<![\w.+-])(?!no-reply@)[\w.+-]+@(?![\w-]+\.example\b)(?!example\.(?:com|org)\b)(?!users\.noreply\.github\.com\b)(?!anthropic\.com\b)[\w-]+\.[a-zA-Z]{2,}\b",
     "phone number": r"(?<![\w.-])(?:\+\d{1,3}[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}(?![\w-])",
     "private key": r"-----BEGIN [A-Z ]*PRIVATE KEY",
     "token": r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|sk-[A-Za-z0-9_-]{20,}|AIza[\w-]{30,}|xox[abp]-[\w-]{10,}|AKIA[A-Z0-9]{16})",

@@ -4,6 +4,8 @@
 /examples/*/resumes/
 /examples/*/profile/keyword_bank.md
 google-service-account*.json
+keys.env
+!/tailorsmith/templates/keys.env
 .private-patterns
 
 __pycache__/

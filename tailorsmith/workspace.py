@@ -11,7 +11,7 @@ from .config import PKG, Config
 from .util import log, read_text
 
 FILES = {"config.yaml": "config.yaml", "declarations.md": "profile/declarations.md", "match_profile.md": "profile/match_profile.md", "resume.tex": "profile/resume.tex",
-         "bullets.md": "profile/bullets/EXAMPLE.md", "context.txt": "context/PUT_YOUR_FILES_HERE.txt", "gitignore": ".gitignore"}
+         "bullets.md": "profile/bullets/EXAMPLE.md", "context.txt": "context/PUT_YOUR_FILES_HERE.txt", "keys.env": "keys.env", "gitignore": ".gitignore"}
 TODO = "TODO"           # every template marks what you must fill in with this word
 LATEX = {"Darwin": "brew install --cask basictex, open a new terminal, then: sudo tlmgr update --self && sudo tlmgr install titlesec enumitem preprint fancyhdr cm-super",
          "Windows": "winget install MiKTeX.MiKTeX, then open MiKTeX Console once and allow it to install missing packages without asking",
@@ -89,6 +89,9 @@ def doctor(cfg: Config) -> int:
             say(True, "Google Sheet: connected")
         except (Exception, SystemExit) as e:
             say(False, "Google Sheet", f"{type(e).__name__}: {str(e)[:300]}\n      Steps: docs/google-sheet.md")
+    from .extras import status
+    on = [x["name"] for x in status(cfg) if x["on"]]
+    say(True, f"optional extras: {', '.join(on) or 'none'} on. `tailorsmith extras` lists them all")
     if cfg.agent["command"]:
         from .agent import command
         try:
