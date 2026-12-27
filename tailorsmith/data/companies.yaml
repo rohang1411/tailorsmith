@@ -1,0 +1,409 @@
+# The companies `tailorsmith search` reads straight from their own career sites. The feeds (search.feeds) cover everyone else.
+# To add your own, list them in config.yaml under search.companies in the same form, or copy this file, point search.companies_file at
+# the copy and edit it. `tailorsmith board <careers page url>` works out the entry for you.
+#
+# Board types and what they need:
+#   greenhouse, ashby, lever, smartrecruiters, workable: {slug}      workday: {host, tenant, site}
+#   eightfold: {host, domain}    oracle: {host, site}    jibe: {host}    avature: {host, path}    talentbrew: {host, path}
+#   amazon, apple, google, meta, uber, goldman, ibm, atlassian: nothing
+#   feed: the company's own site cannot be read by a script, so its jobs come from the feeds only
+
+companies:
+  - name: Google
+    boards: [{type: google}]
+  - name: Meta
+    boards: [{type: meta}]
+  - name: Apple
+    boards: [{type: apple}]
+  - name: Amazon
+    boards: [{type: amazon}]
+  - name: Netflix
+    boards: [{type: eightfold, host: explore.jobs.netflix.net, domain: netflix.com}]
+  - name: Snowflake
+    boards: [{type: ashby, slug: snowflake}]
+  - name: Salesforce
+    boards:
+      - {type: workday, host: salesforce.wd12.myworkdayjobs.com, tenant: salesforce, site: External_Career_Site}
+      - {type: workday, host: salesforce.wd12.myworkdayjobs.com, tenant: salesforce, site: Futureforce_NewGradRoles}
+  - name: Adobe
+    boards: [{type: workday, host: adobe.wd5.myworkdayjobs.com, tenant: adobe, site: external_experienced}]
+  - name: IBM
+    boards: [{type: ibm}]
+    note: 'The job pages are behind a bot check: only a short text is available. Use `tailorsmith add <url> --jd file` to tailor.'
+  - name: AMD
+    boards: [{type: jibe, host: careers.amd.com}]
+  - name: Micron
+    also_called: [Micron Technology]
+    boards: [{type: workday, host: micron.wd1.myworkdayjobs.com, tenant: micron, site: External}]
+  - name: NVIDIA
+    boards: [{type: workday, host: nvidia.wd5.myworkdayjobs.com, tenant: nvidia, site: NVIDIAExternalCareerSite}]
+  - name: Databricks
+    boards: [{type: greenhouse, slug: databricks}]
+  - name: DoorDash
+    boards: [{type: greenhouse, slug: doordashusa}]
+  - name: Oracle
+    boards: [{type: oracle, host: eeho.fa.us2.oraclecloud.com, site: CX_45001}]
+  - name: Cadence
+    also_called: [Cadence Design Systems]
+    boards:
+      - {type: workday, host: cadence.wd1.myworkdayjobs.com, tenant: cadence, site: External_Careers}
+      - {type: workday, host: cadence.wd1.myworkdayjobs.com, tenant: cadence, site: Univ_Careers}
+      - {type: workday, host: cadence.wd1.myworkdayjobs.com, tenant: cadence, site: University_Talent}
+  - name: Samsung
+    also_called: [Samsung, Samsung Research America, Samsung Semiconductor]
+    boards:
+      - {type: workday, host: sec.wd3.myworkdayjobs.com, tenant: sec, site: Samsung_Careers}
+      - {type: greenhouse, slug: samsungresearchamerica}
+  - name: HP
+    also_called: [HP Inc., Hewlett Packard (HP), HP]
+    boards: [{type: workday, host: hp.wd5.myworkdayjobs.com, tenant: hp, site: ExternalCareerSite}]
+  - name: Pinterest
+    boards: [{type: greenhouse, slug: pinterest}]
+  - name: Tinder
+    also_called: [Match Group, Tinder, Hinge]
+    boards: [{type: lever, slug: matchgroup}]
+  - name: Microsoft
+    boards: [{type: eightfold, host: apply.careers.microsoft.com, domain: microsoft.com}]
+  - name: LinkedIn
+    boards: [{type: smartrecruiters, slug: LinkedIn3}]
+  - name: Uber
+    boards: [{type: uber}]
+  - name: Airbnb
+    boards: [{type: greenhouse, slug: airbnb}]
+  - name: Stripe
+    boards: [{type: greenhouse, slug: stripe}]
+  - name: OpenAI
+    boards: [{type: ashby, slug: openai}]
+  - name: Anthropic
+    boards: [{type: greenhouse, slug: anthropic}]
+  - name: Intel
+    boards: [{type: workday, host: intel.wd1.myworkdayjobs.com, tenant: intel, site: External}]
+  - name: Qualcomm
+    boards: [{type: eightfold, host: qualcomm.eightfold.ai, domain: qualcomm.com}]
+  - name: Cisco
+    boards: [{type: workday, host: cisco.wd5.myworkdayjobs.com, tenant: cisco, site: Cisco_Careers}]
+  - name: Tesla
+    boards: [{type: feed}]
+  - name: Bloomberg
+    also_called: [Bloomberg, Bloomberg LP]
+    boards: [{type: avature, host: bloomberg.avature.net, path: careers}]
+  - name: Snap
+    also_called: [Snap, Snap Inc., Snapchat]
+    boards: [{type: workday, host: snapchat.wd1.myworkdayjobs.com, tenant: snapchat, site: snap}]
+  - name: Spotify
+    boards: [{type: lever, slug: spotify}]
+  - name: Lyft
+    boards: [{type: greenhouse, slug: lyft}]
+  - name: Coinbase
+    boards: [{type: greenhouse, slug: coinbase}]
+  - name: Robinhood
+    boards: [{type: greenhouse, slug: robinhood}]
+  - name: Palantir
+    boards: [{type: lever, slug: palantir}]
+  - name: Intuit
+    boards: [{type: talentbrew, host: jobs.intuit.com}]
+  - name: PayPal
+    boards: [{type: eightfold, host: paypal.eightfold.ai, domain: paypal.com}]
+  - name: ServiceNow
+    boards: [{type: smartrecruiters, slug: ServiceNow}]
+  - name: Workday
+    boards:
+      - {type: workday, host: workday.wd5.myworkdayjobs.com, tenant: workday, site: Workday}
+      - {type: workday, host: workday.wd5.myworkdayjobs.com, tenant: workday, site: Workday_Early_Career}
+  - name: Visa
+    boards:
+      - {type: workday, host: visa.wd5.myworkdayjobs.com, tenant: visa, site: Visa}
+      - {type: workday, host: visa.wd5.myworkdayjobs.com, tenant: visa, site: Visa_Early_Careers}
+  - name: Capital One
+    boards: [{type: workday, host: capitalone.wd12.myworkdayjobs.com, tenant: capitalone, site: Capital_One}]
+  - name: Instacart
+    boards: [{type: greenhouse, slug: instacart}]
+  - name: Roblox
+    boards: [{type: greenhouse, slug: roblox}]
+  - name: Reddit
+    boards: [{type: greenhouse, slug: reddit}]
+  - name: Dropbox
+    boards: [{type: greenhouse, slug: dropbox}]
+  - name: Atlassian
+    boards: [{type: atlassian}]
+  - name: Cloudflare
+    boards: [{type: greenhouse, slug: cloudflare}]
+  - name: Datadog
+    boards: [{type: greenhouse, slug: datadog}]
+  - name: Scale AI
+    boards: [{type: greenhouse, slug: scaleai}]
+  - name: Dell
+    boards: [{type: oracle, host: enterpriseplatform.dell.com, site: careers}]
+  - name: HPE
+    also_called: [Hewlett Packard Enterprise]
+    boards: [{type: workday, host: hpe.wd5.myworkdayjobs.com, tenant: hpe, site: Jobsathpe}]
+  - name: Broadcom
+    boards: [{type: workday, host: broadcom.wd1.myworkdayjobs.com, tenant: broadcom, site: External_Career}]
+  - name: Zoom
+    also_called: [Zoom Video Communications]
+    boards: [{type: workday, host: zoom.wd5.myworkdayjobs.com, tenant: zoom, site: Zoom}]
+  - name: CrowdStrike
+    boards: [{type: workday, host: crowdstrike.wd5.myworkdayjobs.com, tenant: crowdstrike, site: crowdstrikecareers}]
+  - name: Red Hat
+    boards: [{type: workday, host: redhat.wd5.myworkdayjobs.com, tenant: redhat, site: Jobs}]
+  - name: F5
+    also_called: [F5 Networks]
+    boards: [{type: workday, host: ffive.wd5.myworkdayjobs.com, tenant: ffive, site: f5jobs}]
+  - name: Autodesk
+    boards: [{type: eightfold, host: autodesk.eightfold.ai, domain: autodesk.com}]
+  - name: NetApp
+    boards: [{type: eightfold, host: netapp.eightfold.ai, domain: netapp.com}]
+  - name: Pure Storage
+    boards: [{type: greenhouse, slug: purestorage, light: true}]
+  - name: Yahoo
+    boards: [{type: workday, host: ouryahoo.wd5.myworkdayjobs.com, tenant: ouryahoo, site: careers}]
+  - name: Expedia
+    also_called: [Expedia Group]
+    boards: [{type: workday, host: expedia.wd108.myworkdayjobs.com, tenant: expedia, site: search}]
+  - name: Zillow
+    also_called: [Zillow Group]
+    boards: [{type: workday, host: zillow.wd5.myworkdayjobs.com, tenant: zillow, site: Zillow_Group_External}]
+  - name: eBay
+    boards: [{type: workday, host: ebay.wd5.myworkdayjobs.com, tenant: ebay, site: apply}]
+  - name: Thomson Reuters
+    boards: [{type: workday, host: thomsonreuters.wd5.myworkdayjobs.com, tenant: thomsonreuters, site: External_Career_Site}]
+  - name: Zscaler
+    boards: [{type: greenhouse, slug: zscaler, light: true}]
+  - name: Okta
+    boards: [{type: greenhouse, slug: okta, light: true}]
+  - name: Twilio
+    boards: [{type: greenhouse, slug: twilio, light: true}]
+  - name: MongoDB
+    boards: [{type: greenhouse, slug: mongodb, light: true}]
+  - name: Elastic
+    boards: [{type: greenhouse, slug: elastic, light: true}]
+  - name: HubSpot
+    boards: [{type: greenhouse, slug: hubspotjobs, light: true}]
+  - name: Box
+    boards: [{type: greenhouse, slug: boxinc, light: true}]
+  - name: Asana
+    boards: [{type: greenhouse, slug: asana, light: true}]
+  - name: Veeva
+    also_called: [Veeva Systems]
+    boards: [{type: lever, slug: veeva}]
+  - name: Qualtrics
+    boards: [{type: greenhouse, slug: qualtrics, light: true}]
+  - name: Samsara
+    boards: [{type: greenhouse, slug: samsara, light: true}]
+  - name: Rubrik
+    boards: [{type: greenhouse, slug: rubrik, light: true}]
+  - name: GitLab
+    boards: [{type: greenhouse, slug: gitlab, light: true}]
+  - name: Fastly
+    boards: [{type: greenhouse, slug: fastly, light: true}]
+  - name: PagerDuty
+    boards: [{type: greenhouse, slug: pagerduty, light: true}]
+  - name: DigitalOcean
+    boards: [{type: greenhouse, slug: digitalocean98, light: true}]
+  - name: Figma
+    boards: [{type: greenhouse, slug: figma, light: true}]
+  - name: Notion
+    boards: [{type: ashby, slug: notion}]
+  - name: Discord
+    boards: [{type: greenhouse, slug: discord, light: true}]
+  - name: Duolingo
+    boards: [{type: greenhouse, slug: duolingo, light: true}]
+  - name: Airtable
+    boards: [{type: greenhouse, slug: airtable, light: true}]
+  - name: Glean
+    boards: [{type: greenhouse, slug: gleanwork, light: true}]
+  - name: Analog Devices
+    boards: [{type: workday, host: analogdevices.wd1.myworkdayjobs.com, tenant: analogdevices, site: External}]
+  - name: Applied Materials
+    boards: [{type: workday, host: amat.wd1.myworkdayjobs.com, tenant: amat, site: External}]
+  - name: KLA
+    also_called: [KLA Corporation]
+    boards: [{type: workday, host: kla.wd1.myworkdayjobs.com, tenant: kla, site: Search}]
+  - name: Lam Research
+    boards: [{type: eightfold, host: lamresearch.eightfold.ai, domain: lamresearch.com}]
+  - name: Marvell
+    also_called: [Marvell Technology]
+    boards: [{type: workday, host: marvell.wd1.myworkdayjobs.com, tenant: marvell, site: MarvellCareers}]
+  - name: NXP
+    also_called: [NXP Semiconductors]
+    boards: [{type: workday, host: nxp.myworkdayjobs.com, tenant: nxp, site: careers}]
+  - name: Microchip
+    also_called: [Microchip Technology]
+    boards: [{type: workday, host: microchiphr.wd5.myworkdayjobs.com, tenant: microchiphr, site: External}]
+  - name: Western Digital
+    boards: [{type: smartrecruiters, slug: westerndigital}]
+  - name: Cerebras
+    also_called: [Cerebras Systems]
+    boards: [{type: ashby, slug: cerebras}]
+  - name: Perplexity
+    also_called: [Perplexity AI]
+    boards: [{type: ashby, slug: perplexity}]
+  - name: Cohere
+    boards: [{type: ashby, slug: cohere}]
+  - name: xAI
+    boards: [{type: greenhouse, slug: xai, light: true}]
+  - name: JPMorgan Chase
+    also_called: [JP Morgan Chase, JPMorgan]
+    boards: [{type: oracle, host: jpmc.fa.oraclecloud.com, site: CX_1001}]
+  - name: Morgan Stanley
+    boards: [{type: eightfold, host: morganstanley.eightfold.ai, domain: morganstanley.com}]
+  - name: Citi
+    also_called: [Citigroup]
+    boards: [{type: eightfold, host: citi.eightfold.ai, domain: citi.com}]
+  - name: Wells Fargo
+    boards: [{type: workday, host: wf.wd1.myworkdayjobs.com, tenant: wf, site: WellsFargoJobs}]
+  - name: Mastercard
+    boards: [{type: workday, host: mastercard.wd1.myworkdayjobs.com, tenant: mastercard, site: CorporateCareers}]
+  - name: Fidelity
+    also_called: [Fidelity Investments]
+    boards: [{type: workday, host: fmr.wd1.myworkdayjobs.com, tenant: fmr, site: targeted}]
+  - name: BlackRock
+    boards: [{type: workday, host: blackrock.wd1.myworkdayjobs.com, tenant: blackrock, site: BlackRock_Professional}]
+  - name: State Street
+    boards: [{type: workday, host: statestreet.wd1.myworkdayjobs.com, tenant: statestreet, site: Global}]
+  - name: Fiserv
+    boards: [{type: workday, host: fiserv.wd5.myworkdayjobs.com, tenant: fiserv, site: EXT}]
+  - name: FIS
+    also_called: [Fidelity National Information Services]
+    boards: [{type: workday, host: fis.wd5.myworkdayjobs.com, tenant: fis, site: SearchJobs}]
+  - name: Vanguard
+    boards: [{type: workday, host: vanguard.wd5.myworkdayjobs.com, tenant: vanguard, site: vanguard_external}]
+  - name: PNC
+    also_called: [PNC Financial Services]
+    boards: [{type: workday, host: pnc.wd5.myworkdayjobs.com, tenant: pnc, site: External}]
+  - name: US Bank
+    also_called: [U.S. Bank]
+    boards: [{type: workday, host: usbank.wd1.myworkdayjobs.com, tenant: usbank, site: US_Bank_Careers}]
+  - name: Truist
+    boards: [{type: workday, host: truist.wd1.myworkdayjobs.com, tenant: truist, site: Careers}]
+  - name: Block
+    also_called: [Square, Cash App]
+    boards: [{type: greenhouse, slug: block, light: true}]
+  - name: Plaid
+    boards: [{type: ashby, slug: plaid}]
+  - name: Chime
+    boards: [{type: greenhouse, slug: chime, light: true}]
+  - name: Brex
+    boards: [{type: greenhouse, slug: brex, light: true}]
+  - name: Ramp
+    boards: [{type: ashby, slug: ramp}]
+  - name: Affirm
+    boards: [{type: greenhouse, slug: affirm, light: true}]
+  - name: SoFi
+    boards: [{type: greenhouse, slug: sofi, light: true}]
+  - name: Toast
+    boards: [{type: greenhouse, slug: toast, light: true}]
+  - name: Gusto
+    boards: [{type: greenhouse, slug: gusto, light: true}]
+  - name: Carta
+    boards: [{type: greenhouse, slug: carta, light: true}]
+  - name: Hudson River Trading
+    boards: [{type: greenhouse, slug: wehrtyou, light: true}]
+  - name: IMC Trading
+    also_called: [IMC]
+    boards: [{type: greenhouse, slug: imc, light: true}]
+  - name: Jump Trading
+    boards: [{type: greenhouse, slug: jumptrading, light: true}]
+  - name: T-Mobile
+    boards: [{type: workday, host: tmobile.wd1.myworkdayjobs.com, tenant: tmobile, site: External}]
+  - name: Verizon
+    boards: [{type: workday, host: verizon.wd12.myworkdayjobs.com, tenant: verizon, site: verizon-careers}]
+  - name: Comcast
+    also_called: [NBCUniversal, Comcast NBCUniversal]
+    boards: [{type: workday, host: comcast.wd115.myworkdayjobs.com, tenant: comcast, site: Comcast_Careers}]
+  - name: AT&T
+    boards: [{type: workday, host: att.wd1.myworkdayjobs.com, tenant: att, site: ATTGeneral}]
+  - name: Walmart
+    also_called: [Walmart Global Tech]
+    boards: [{type: workday, host: walmart.wd504.myworkdayjobs.com, tenant: walmart, site: WalmartExternal}]
+  - name: Target
+    boards: [{type: workday, host: target.wd5.myworkdayjobs.com, tenant: target, site: targetcareers}]
+  - name: Home Depot
+    also_called: [The Home Depot]
+    boards: [{type: workday, host: homedepot.wd5.myworkdayjobs.com, tenant: homedepot, site: CareerDepot}]
+  - name: Lowes
+    also_called: [Lowe's]
+    boards: [{type: workday, host: lowes.wd5.myworkdayjobs.com, tenant: lowes, site: LWS_External_CS}]
+  - name: Nike
+    boards: [{type: workday, host: nike.wd1.myworkdayjobs.com, tenant: nike, site: nke}]
+  - name: Warner Bros Discovery
+    also_called: [Warner Bros. Discovery]
+    boards: [{type: workday, host: warnerbros.wd5.myworkdayjobs.com, tenant: warnerbros, site: global}]
+  - name: Sony Interactive Entertainment
+    also_called: [Sony Interactive]
+    boards: [{type: workday, host: sonyglobal.wd1.myworkdayjobs.com, tenant: sonyglobal, site: SonyGlobalCareers}]
+  - name: Take-Two
+    also_called: [Take-Two Interactive]
+    boards: [{type: greenhouse, slug: taketwo, light: true}]
+  - name: Roku
+    boards: [{type: greenhouse, slug: roku, light: true}]
+  - name: Epic Games
+    boards: [{type: greenhouse, slug: epicgames, light: true}]
+  - name: Riot Games
+    boards: [{type: greenhouse, slug: riotgames, light: true}]
+  - name: Waymo
+    boards: [{type: greenhouse, slug: waymo, light: true}]
+  - name: Zoox
+    boards: [{type: lever, slug: zoox}]
+  - name: Nuro
+    boards: [{type: greenhouse, slug: nuro, light: true}]
+  - name: Anduril
+    also_called: [Anduril Industries]
+    boards: [{type: greenhouse, slug: andurilindustries, light: true}]
+  - name: SpaceX
+    boards: [{type: greenhouse, slug: spacex, light: true}]
+  - name: Lucid
+    also_called: [Lucid Motors]
+    boards: [{type: greenhouse, slug: lucidmotors, light: true}]
+  - name: GM
+    also_called: [General Motors]
+    boards: [{type: workday, host: generalmotors.wd5.myworkdayjobs.com, tenant: generalmotors, site: Careers_GM}]
+  - name: Ford
+    also_called: [Ford Motor Company]
+    boards: [{type: eightfold, host: ford.eightfold.ai, domain: ford.com}]
+  - name: Northrop Grumman
+    boards: [{type: workday, host: ngc.wd1.myworkdayjobs.com, tenant: ngc, site: Northrop_Grumman_External_Site}]
+  - name: RTX
+    also_called: [Raytheon, Pratt & Whitney, Collins Aerospace]
+    boards: [{type: workday, host: globalhr.wd5.myworkdayjobs.com, tenant: globalhr, site: REC_RTX_Ext_Gateway}]
+  - name: Boeing
+    boards: [{type: workday, host: boeing.wd1.myworkdayjobs.com, tenant: boeing, site: EXTERNAL_CAREERS}]
+  - name: GE Aerospace
+    boards: [{type: workday, host: geaerospace.wd5.myworkdayjobs.com, tenant: geaerospace, site: GE_ExternalSite}]
+  - name: Motorola Solutions
+    boards: [{type: workday, host: motorolasolutions.wd5.myworkdayjobs.com, tenant: motorolasolutions, site: Careers}]
+  - name: Accenture
+    boards: [{type: workday, host: accenture.wd103.myworkdayjobs.com, tenant: accenture, site: AccentureCareers}]
+  - name: Goldman Sachs
+    also_called: [Goldman Sachs, Goldman Sachs & Co.]
+    boards: [{type: goldman}]
+  - name: American Express
+    also_called: [American Express, Amex]
+    boards: [{type: oracle, host: egug.fa.us2.oraclecloud.com, site: CX_1}]
+  - name: Palo Alto Networks
+    also_called: [Palo Alto Networks]
+    boards: [{type: talentbrew, host: jobs.paloaltonetworks.com, path: /en}]
+  - name: Texas Instruments
+    also_called: [Texas Instruments, TI]
+    boards: [{type: oracle, host: edbz.fa.us2.oraclecloud.com, site: CX}]
+  - name: Arm
+    also_called: [Arm, ARM Holdings, Arm Holdings]
+    boards: [{type: talentbrew, host: careers.arm.com}]
+  - name: Charles Schwab
+    also_called: [Charles Schwab, Schwab]
+    boards: [{type: talentbrew, host: www.schwabjobs.com}]
+  - name: Lockheed Martin
+    also_called: [Lockheed Martin]
+    boards: [{type: eightfold, host: lockheedmartin.eightfold.ai, domain: lockheedmartin.com}]
+  - name: Electronic Arts
+    also_called: [Electronic Arts, EA]
+    boards: [{type: avature, host: jobs.ea.com, path: en_US/careers}]
+  - name: Rivian
+    also_called: [Rivian, Rivian Automotive]
+    boards: [{type: jibe, host: careers.rivian.com}]
+  - name: Akamai
+    also_called: [Akamai, Akamai Technologies]
+    boards: [{type: oracle, host: fa-extu-saasfaprod1.fa.ocs.oraclecloud.com, site: CX_1}]
+  - name: Bank of America
+    also_called: [Bank of America, BofA]
+    boards: [{type: workday, host: ghr.wd1.myworkdayjobs.com, tenant: ghr, site: Lateral-US}]

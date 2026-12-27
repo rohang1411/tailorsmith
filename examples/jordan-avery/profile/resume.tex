@@ -1,0 +1,113 @@
+%-------------------------
+% Resume template for tailorsmith, based on Jake's Resume (MIT License, Jake Gutierrez), itself based on github.com/sb2nov/resume
+%
+% tailorsmith finds the parts by these macros, so keep them:
+%   the summary   the text between \end{center} and the first \section
+%   a bullet      \resumeItem{...}
+%   an entry      \resumeSubheading{name}{place or dates}{role}{dates}  or  \resumeProjectHeading{\textbf{name} $|$ tools}{dates}
+%   a skills row  \textbf{Label}{: item, item} in a section named Skills
+% A block that is commented out with % is a reserve: a tailoring run can bring it back.
+%-------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[letterpaper, left=0.5in, right=0.5in, top=0.4in, bottom=0.4in]{geometry}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\pdfgentounicode=1
+
+\titleformat{\section}{\vspace{-6pt}\scshape\raggedright\large}{}{0em}{}[\color{black}\titlerule \vspace{-4pt}]
+
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
+\newcommand{\resumeSubheading}[4]{
+  \item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-2pt}
+}
+\newcommand{\resumeProjectHeading}[2]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textit{\small #2} \\
+    \end{tabular*}\vspace{-2pt}
+}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.1in, label={}, topsep=2pt, itemsep=5pt, parsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[topsep=2pt, itemsep=2pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Huge \scshape Jordan Avery} \\ \vspace{3pt}
+  \small Chicago, IL $|$ 555-0100 $|$ \href{mailto:jordan.avery@example.com}{\underline{jordan.avery@example.com}} $|$
+  \href{https://example.com/in/jordan-avery}{\underline{example.com/in/jordan-avery}} $|$ \href{https://example.com/jordan-avery}{\underline{example.com/jordan-avery}}
+\end{center}
+
+\small Software Engineer building backend services, third-party integrations and internal tools for freight and logistics at Northgate Freight. Proficient in Java, Spring Boot, Python and PostgreSQL, with hands-on experience in caching, search and cloud deployment on AWS.
+
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Lakeside University}{Madison, WI}
+      {Bachelor of Science, Computer Science}{Aug 2018 -- May 2022}
+  \resumeSubHeadingListEnd
+
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Northgate Freight}{Chicago, IL}
+      {Software Engineer}{Jul 2022 -- Present}
+      \resumeItemListStart
+        \resumeItem{Cut order-routing latency by \textbf{35\% (1.4s $\to$ 0.9s)} by batching inventory lookups in a \textbf{Java and Spring Boot} service that assigns orders to 40 warehouses}
+        \resumeItem{Prevented lost orders during outages by making \textbf{Apache Kafka} consumers idempotent and replayable, with \textbf{zero lost orders in 12 months}}
+        \resumeItem{Halved false pages \textbf{(22 to 11 a week)} for a 6-person on-call rotation by replacing fixed thresholds with rate-based \textbf{Prometheus} alerts}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Harbor \& Finch}{Remote}
+      {Software Engineer Intern}{Jun 2021 -- Aug 2021}
+      \resumeItemListStart
+        \resumeItem{Saved support \textbf{10 hours a week} by building an internal \textbf{React and TypeScript} tool that finds and corrects customer addresses}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Trailmap} $|$ \emph{Python, FastAPI, React, Redis}}{2023 -- Present}
+      \resumeItemListStart
+        \resumeItem{Built a hiking-route search app in \textbf{Python, FastAPI and React} that finds trails by distance, climb and season over \textbf{12K routes} in under 200 ms}
+        \resumeItem{Reduced database load by \textbf{60\%} by caching popular searches in \textbf{Redis} with expiry tied to route updates}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.1in, label={}, topsep=2pt]
+    \small{\item{
+      \textbf{Languages}{: Java, Python, TypeScript, SQL} \\
+      \textbf{Frameworks}{: Spring Boot, FastAPI, React} \\
+      \textbf{Data \& Cloud}{: PostgreSQL, Redis, Apache Kafka, AWS, Docker} \\
+      \textbf{Tools \& Practices}{: Git, GitHub Actions, Prometheus, Grafana, code reviews}
+    }}
+  \end{itemize}
+
+\end{document}

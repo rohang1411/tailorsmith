@@ -1,0 +1,302 @@
+# Skills the free match estimate looks for in a job description and in your profile files. One per line, spellings separated by |.
+# "=" in front means match exactly as written, upper and lower case (for short or common words). Add your field's terms freely.
+Python
+Java
+JavaScript|=JS
+TypeScript
+C#|C Sharp
+C++
+=C
+=Go|Golang
+Rust
+Ruby
+PHP
+Kotlin
+=Swift
+Scala
+=R
+Perl
+MATLAB
+Julia
+Dart
+Objective-C
+Bash|shell scripting|shell scripts
+PowerShell
+SQL
+NoSQL
+GraphQL
+HTML|HTML5
+CSS|CSS3
+Sass|SCSS
+Tailwind|Tailwind CSS
+React|React.js|ReactJS
+React Native
+Angular|AngularJS
+Vue|Vue.js
+Svelte
+Next.js|NextJS
+Node.js|NodeJS
+Express|Express.js
+Django
+Flask
+FastAPI
+Spring|Spring Boot
+.NET|ASP.NET|.NET Core
+Ruby on Rails|Rails
+Laravel
+Flutter
+Android
+=iOS
+Redux
+Webpack|Vite
+Hibernate|JPA
+Entity Framework
+REST|RESTful|REST APIs
+gRPC
+WebSocket|WebSockets
+Microservices|microservice
+Event-driven
+Serverless
+Distributed systems
+System design
+Object-oriented|OOP
+Data structures
+Algorithms
+Design patterns
+Concurrency|multithreading|multi-threading
+AWS|Amazon Web Services
+Azure
+GCP|Google Cloud
+=EC2
+=S3
+=Lambda|AWS Lambda
+DynamoDB
+CloudFormation
+Kubernetes|K8s
+Docker|containers|containerization
+Terraform
+Ansible
+Helm
+Linux|Unix
+Networking|=TCP/IP
+CI/CD|continuous integration
+Jenkins
+GitHub Actions
+GitLab
+=Git|GitHub|version control
+Infrastructure as code
+Observability
+Monitoring
+Prometheus
+Grafana
+Datadog
+New Relic
+Splunk
+ELK|Elastic Stack
+OpenTelemetry
+On-call
+Incident response
+SRE|site reliability
+PostgreSQL|Postgres
+MySQL
+SQL Server
+Oracle Database|PL/SQL
+SQLite
+MongoDB
+Redis
+Cassandra
+Elasticsearch|OpenSearch
+Neo4j|graph database
+Snowflake
+BigQuery
+Redshift
+Databricks
+Data modeling|data modelling
+Data warehouse|data warehousing
+Data lake|lakehouse
+Data pipelines|data pipeline
+ETL|ELT
+Apache Spark|Spark|PySpark
+Hadoop
+Hive
+Kafka|Apache Kafka
+Flink
+RabbitMQ
+Airflow
+dbt
+Data quality
+Data governance
+Machine learning|=ML
+Deep learning
+PyTorch
+TensorFlow
+Keras
+JAX
+scikit-learn
+XGBoost|LightGBM|gradient boosting
+Pandas
+NumPy
+SciPy
+Computer vision
+OpenCV
+NLP|natural language processing
+Speech recognition
+Reinforcement learning
+Recommendation systems|recommender systems|recommendations
+Ranking
+Search relevance|information retrieval
+Time series|forecasting
+Generative AI|GenAI|gen AI
+LLM|LLMs|large language models|large language model
+=RAG|retrieval-augmented generation
+Embeddings|vector search|vector database
+AI agents|agentic|agents
+Prompt engineering
+Fine-tuning|fine tuning
+LangChain|LangGraph|LlamaIndex
+Hugging Face
+OpenAI
+Model evaluation|evals
+Model serving|inference
+MLOps
+MLflow
+Kubeflow
+SageMaker
+Vertex AI
+CUDA|GPU
+Statistics|statistical
+Hypothesis testing
+A/B testing|experimentation
+Causal inference
+Regression
+Data visualization|data visualisation
+Tableau
+Power BI
+Looker
+Excel
+Google Analytics
+Dashboards|dashboard
+Business intelligence
+KPIs|metrics
+Unit testing|unit tests
+Integration testing|integration tests
+End-to-end testing
+Test automation|automated testing
+Selenium
+Cypress
+Playwright
+Jest
+JUnit
+pytest
+Code review|code reviews
+Debugging|troubleshooting
+Performance optimization|performance tuning
+Scalability|scalable
+Low latency
+Caching
+Load balancing
+Security
+OAuth|OAuth2
+Authentication|authorization
+Encryption|cryptography
+Penetration testing
+SIEM
+Vulnerability management
+Threat modeling
+OWASP
+Network security
+Zero trust
+SOC 2|ISO 27001
+GDPR
+HIPAA
+Accessibility|WCAG
+UX|user experience
+UI|user interface
+Figma
+Sketch
+Wireframes|wireframing
+Prototyping
+User research
+Usability testing
+Design systems|design system
+Interaction design
+Adobe Creative Suite|Photoshop|Illustrator
+Agile
+Scrum
+Kanban
+Jira
+Confluence
+Roadmap|roadmapping
+Product strategy
+Requirements gathering|product requirements|requirements analysis
+Stakeholder management|stakeholders
+Go-to-market
+Market research
+Backlog
+Project management
+Program management
+Risk management
+Change management
+Budgeting|budget
+Technical writing|documentation
+Mentoring|mentorship
+Cross-functional
+Customer-facing|customer facing
+Presentations|presentation skills
+Salesforce
+HubSpot
+CRM
+SAP
+ServiceNow
+Workday
+SEO
+SEM|paid search
+Google Ads
+Content marketing
+Social media
+Email marketing
+Copywriting
+Brand
+Lead generation
+Prospecting
+Negotiation
+Account management
+Financial modeling|financial modelling
+Valuation
+Accounting
+GAAP|IFRS
+Auditing|audit
+Payments
+E-commerce|ecommerce
+Fintech
+Healthcare
+Supply chain
+Logistics
+Procurement
+Six Sigma|lean manufacturing
+Embedded systems|embedded
+Firmware
+RTOS
+FPGA
+Verilog|SystemVerilog
+VHDL
+RTL
+ASIC
+UVM
+PCB
+Signal processing|DSP
+Robotics
+=ROS|ROS2
+Control systems
+CAD|SolidWorks|AutoCAD
+Simulation
+Computer graphics|OpenGL|Vulkan
+Unity
+Unreal Engine|Unreal
+Compilers|compiler
+Operating systems
+Blockchain
+Quantitative
+WebAssembly|WASM
+Webhooks|API integration|integrations
+Automation

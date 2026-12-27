@@ -1,0 +1,8 @@
+# The settings of the made-up example person. See tailorsmith/templates/config.yaml for every setting with its explanation.
+search:
+  roles: [software]
+  levels: [entry, mid]
+  years_experience: 2
+  degree: bachelor
+  work_authorization: citizen
+  countries: [US]

@@ -1,0 +1,27 @@
+Backend Engineer
+Tidepool Freight, Chicago, IL (hybrid)
+
+About the team
+Tidepool Freight moves refrigerated goods for 300 grocers. The Dispatch team owns the services that decide which truck takes which load.
+
+What you will do
+- Design and build event-driven microservices in Java and Spring Boot
+- Own services end to end, from design documents to on-call
+- Design REST APIs that carriers and partners integrate with
+- Improve the reliability and observability of the dispatch platform
+- Work with operations and product in a cross-functional team
+
+Minimum qualifications
+- 2+ years of experience building backend services
+- Java, SQL and a relational database such as PostgreSQL
+- Experience with Apache Kafka or a similar event streaming system
+- Automated testing and code reviews
+
+Preferred qualifications
+- AWS and Docker
+- Kubernetes
+- Terraform
+- gRPC
+- Experience in logistics
+
+We are a fast-paced environment and value excellent communication.

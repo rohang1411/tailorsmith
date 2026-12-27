@@ -1,0 +1,85 @@
+# tailorsmith settings. Relative paths start from the folder of this file; absolute paths and ~ work too.
+# After a change run `tailorsmith doctor`. Every setting here has a default, so you can delete what you do not need.
+
+# ---------------------------------------------------------------- where things are
+paths:
+  context: [context]                    # your raw material: folders or files (md, txt, tex, html, pdf, docx). Several are fine:
+                                        #   context: [~/Documents/work-notes, ~/projects/my-app/README.md]
+  master_resume: profile/resume.tex     # the one page every tailored resume starts from
+  declarations: profile/declarations.md # what is true about you, and what must never be claimed
+  match_profile: profile/match_profile.md   # one page the agent reads to score jobs
+  bullets: profile/bullets              # approved resume bullets, one file per job or project
+  keyword_bank: profile/keyword_bank.md # written by tailorsmith: what every finished resume taught it
+  output: resumes                       # where finished resumes go
+  data: data                            # tailorsmith's own files
+
+# ---------------------------------------------------------------- which jobs you want
+search:
+  # Any of: software, data_ml, data_science, data_analyst, security, hardware, product, design, program, solutions,
+  #         marketing, sales, finance, people, operations
+  roles: [software]
+  include_titles: []                    # more titles to keep, as plain words: ["developer advocate"]
+  exclude_titles: []                    # titles to drop, whatever else they say: ["wordpress", "night shift"]
+  exclude_companies: []                 # for example your current employer
+
+  # Any of: intern, entry, mid, senior, staff, manager
+  levels: [entry, mid]
+  senior_titles: check_years            # when "senior" is not in levels: check_years keeps a "Senior" title that asks few years; drop drops it
+  years_experience: 1                   # your years of full-time experience
+  # flag_years: 3                       # from this many required years a job is kept but marked (default: yours + 2)
+  # drop_years: 4                       # from this many it is dropped (default: yours + 3)
+  degree: bachelor                      # highest you have or are finishing: none, bachelor, master, phd
+
+  # citizen, permanent_resident, no_sponsorship_needed, or needs_sponsorship. For several countries:
+  #   work_authorization: {US: needs_sponsorship, IN: citizen, default: needs_sponsorship}
+  work_authorization: citizen
+
+  countries: [US]                       # two-letter codes: US, CA, GB, IE, DE, NL, IN, SG, AU ...
+  places: []                            # only these cities or states, for example ["New York", "NJ", "Remote"]. Empty: anywhere in your countries
+  remote: any                           # any, only, or no
+  max_age_days: 14                      # ignore postings older than this
+
+  companies_file: builtin               # about 170 companies. "" for none, or your own file in the same form
+  companies: []                         # your own additions. `tailorsmith board <careers page url>` prints the entry to paste here:
+  #  - name: Example Co
+  #    boards: [{type: greenhouse, slug: exampleco}]
+  only_companies: []                    # search only these
+  feeds:                                # public lists that cover thousands of other companies (US and Canada, early career)
+    - https://raw.githubusercontent.com/SimplifyJobs/New-Grad-Positions/dev/.github/scripts/listings.json
+  #  - https://raw.githubusercontent.com/SimplifyJobs/Summer2027-Internships/dev/.github/scripts/listings.json
+  max_minutes: 15                       # a search stops here and goes on next time
+
+# ---------------------------------------------------------------- the spreadsheet
+tracker:
+  excel: data/jobs.xlsx                 # "" for none
+  today_size: 25                        # new jobs on the Today tab
+  today_max_age_days: 7
+  min_score: 3.5                        # a scored job below this stays off Today
+  google_sheet:
+    enabled: false                      # docs/google-sheet.md, about 5 minutes
+    sheet_id: ""                        # the Sheet's address
+    credentials: data/google-service-account.json
+
+# ---------------------------------------------------------------- the tailored resume
+tailoring:
+  pages: 1
+  folder: "{company}/{title} ({id})"    # inside paths.output. Also {date}
+  file_name: "{name}_Resume"            # also {company} and {title}
+  summary_lines: 3                      # longest allowed, in printed lines
+  bullet_lines: 2
+  skills_row_lines: 1
+  builds: 4                             # skills you do not have yet but will build before an interview: at most this many per resume. 0 turns it off
+  build_sections: [Projects]            # sections of your resume whose bullets may hold one (never a past job)
+  auto:                                 # only for `tailorsmith daily`
+    enabled: false                      # true: also tailor the best new jobs you did not pick
+    per_day: 3
+    min_score: 4.0
+
+# ---------------------------------------------------------------- your agent (only for `tailorsmith run` and `tailorsmith daily`)
+agent:
+  command: ""
+  # command: claude -p "{prompt}" --permission-mode acceptEdits --allowedTools "Bash(tailorsmith:*),Read,Edit,Write"
+  # command: codex exec --sandbox workspace-write --skip-git-repo-check "{prompt}"
+  # command: gemini -p "{prompt}" --approval-mode yolo
+  timeout_minutes: 60
+  scores_per_run: 20                    # jobs scored in one go

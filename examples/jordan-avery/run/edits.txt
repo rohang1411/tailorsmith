@@ -1,0 +1,7 @@
+# label ::: the whole new text of that part. The last line for a label wins.
+Northgate Freight, bullet 1 ::: Cut order-routing latency by \textbf{35\% (1.4s $\to$ 0.9s)} by batching lookups to a relational database (\textbf{PostgreSQL}) in \textbf{Java and Spring Boot} microservices that assign orders to 40 warehouses
+Northgate Freight, bullet 2 ::: Raised the reliability of an event-driven order flow to \textbf{zero lost orders in 12 months} by making its \textbf{Apache Kafka} event streaming consumers idempotent, replayable and covered by automated testing
+Northgate Freight, bullet 3 ::: Improved observability for a 6-person on-call rotation by replacing fixed thresholds with rate-based \textbf{Prometheus} alerts, halving false pages \textbf{(22 to 11 a week)}
+after Northgate Freight, bullet 3 ::: Shortened carrier onboarding from \textbf{3 weeks to 4 days} by designing \textbf{REST APIs} that 14 carriers use to send rates, from design documents to code reviews, with a cross-functional group from operations
+Skills: Data & Cloud ::: PostgreSQL, Redis, Apache Kafka, AWS, Docker, Terraform
+Skills: Frameworks ::: Spring Boot, FastAPI, React, gRPC

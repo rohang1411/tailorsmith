@@ -1,0 +1,7 @@
+Put everything about your work here: your current resume, project notes and READMEs, performance reviews, papers, course projects, old
+applications. Markdown, text, LaTeX, HTML, PDF and Word files are read, in any folders you like. More detail means better bullets and more
+honest matches: numbers with what they measure, what you did yourself, which tools, for whom, what changed.
+
+You can also leave your files where they are and list those folders under paths.context in config.yaml.
+
+Leave out passwords, keys and anything you are not allowed to share: your agent reads these files and sends what it reads to its model.

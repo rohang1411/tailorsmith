@@ -1,0 +1,151 @@
+# Which titles count as which role. Your config picks packs by name (search.roles); everything here is a regular expression that is
+# matched against the title, upper or lower case.
+#
+#   sure    the title is this role, even beside a word from another field ("Software Engineer, Hardware Platforms")
+#   listed  the title is this role
+#   weak    a sign of this role: the job stays, with a flag that asks you to look at it
+#
+# `blockers` are words that belong to another field. A blocker applies unless you picked one of the packs it names in `packs`.
+#   hard    drops the job whatever else the title says
+#   soft    drops the job unless the title has a `sure` word of your packs; with one, the job stays with a flag
+#
+# The software, data and AI packs were tuned on tens of thousands of real postings. The other packs are shorter starting points:
+# run `tailorsmith search`, read the Dropped tab, and use search.include_titles / search.exclude_titles for what they miss.
+
+packs:
+  software:
+    sure: ['software', '\bswe\b', '\bsde\b', '\bdeveloper\b', 'full[- ]?stack', 'back[- ]?end', 'front[- ]?end', '\bml\b', 'machine learning',
+           '\bai\b', '\baiml\b', '\bllm', 'deep learning', 'data engineer', '\bgenai\b', 'generative ai']
+    listed: ['software', '\bdeveloper\b', '\bswe\b', '\bsde\b', 'back[- ]?end', 'front[- ]?end', 'full[- ]?stack', 'platform', 'infrastructure',
+             '(machine learning|\bml|\bai|\bllm|genai|generative ai)\b.{0,25}engineer', 'applied ai', 'forward[- ]deployed',
+             'member of (the )?technical staff', '\bmts\b', 'data engineer', 'applications? engineer(?!.*\b(field|sales)\b)', '\bai engineer']
+    weak: ['^\s*(associate |junior |jr\.? )?engineer\s*([ivx]+|\d)?\s*$', 'research engineer', '\bagent', 'automation', 'tooling', 'devops',
+           '\bsre\b', '(site|service) reliability', '\bsdet\b', '\bqa\b', '\bcloud\b', '\bml\b', '\bai\b', 'genai', '\bllm', 'computer vision',
+           '\bnlp\b', '\bsearch', 'ranking', 'recommend', 'distributed', 'compiler', '\bkernel\b', '\bios\b', 'android', 'mobile', '\bweb\b',
+           '\bapi\b', 'deep learning', 'inference', 'foundation model', 'programmer', 'applications? development',
+           '(production|application) support', 'computer scientist', 'technical staff', 'development engineer',
+           'engineering (productivity|effectiveness|enablement)', '\bdevex\b', 'architect(ure)?(?! design)',
+           'systems? engineer(?!.*(wireless|rf|hardware|silicon|test))', '\bfounding engineer', '\bproduct engineer\b']
+  data_ml:
+    sure: ['machine learning', '\bml\b', '\bai\b', '\baiml\b', '\bllm', 'deep learning', 'data scien', 'data engineer', '\bgenai\b', 'generative ai', '\bnlp\b', 'computer vision']
+    listed: ['machine learning', '\bml\b.{0,25}(engineer|scientist|ops)', '\bmlops\b', '\bai\b.{0,25}(engineer|scientist|developer|research)', '\bllm', 'applied ai',
+             'applied scien', 'research (scientist|engineer)', 'data engineer', 'analytics engineer', 'deep learning', 'computer vision', '\bnlp\b', 'generative ai', '\bgenai\b']
+    weak: ['data scien', '\bdata platform', '\bdata infrastructure', 'recommend', 'ranking', 'inference', 'reinforcement', 'foundation model', '\bai\b', '\bml\b', 'scientist', 'quantitative']
+  data_science:
+    sure: ['data scien', 'machine learning', 'statistic', 'applied scien', 'decision scien']
+    listed: ['data scien', 'applied scien', 'decision scien', 'statistician', 'quantitative (analyst|research)', 'machine learning scien', 'research scien']
+    weak: ['scientist', 'analytics', '\bml\b', 'machine learning', 'quantitative', 'econom(ist|etric)', 'experimentation']
+  data_analyst:
+    sure: ['data analy', 'analytics', 'business intelligence', '\bbi\b']
+    listed: ['data analy', '(product|business|marketing|operations|reporting|insights?|growth|sales|financial|bi) analyst', 'business intelligence', '\bbi (developer|engineer|analyst)', 'analytics (engineer|associate|specialist)']
+    weak: ['analytics', 'analyst', 'insights?', 'reporting']
+  security:
+    sure: ['security', 'cyber', 'threat', 'penetration', 'incident response']
+    listed: ['security (engineer|analyst|architect|researcher|operations|consultant|specialist)', 'cyber', 'detection (engineer|and response)', 'threat (intel|hunt|research|detection|analyst|model)', '\bsoc analyst', 'penetration', 'pen ?test', 'red team', 'blue team', 'incident response', 'vulnerabilit', 'application security', 'product security', '\bappsec\b', '\bsecops\b', 'identity (and|&) access', '\biam\b', 'malware', 'forensic', 'privacy engineer']
+    weak: ['security', '\bgrc\b', '\brisk\b', 'compliance']
+  hardware:
+    sure: ['hardware', 'firmware', '\bfpga\b', '\basic\b', '\brtl\b', 'silicon', 'electrical', 'embedded', 'verification', '\banalog', '\brf\b', '\bpcb\b', 'physical design']
+    listed: ['hardware', 'firmware', '\bfpga\b', '\basic\b', '\brtl\b', '\bbsp\b', '\bpcb\b', '\banalog', 'electrical engineer', 'design verification', 'physical design', 'silicon', '\brf\b', 'embedded', '\bdft\b', '\bsoc\b', 'mixed[- ]signal', 'signal integrity', '\bvlsi\b', 'circuit design']
+    weak: ['\bcpu\b', '\bgpu\b', 'validation', 'layout', 'systems? engineer', 'test engineer', 'mechatronic', 'robotics', 'device engineer']
+  product:
+    sure: ['product (manager|owner|management|lead)']
+    listed: ['product (manager|owner)', 'product management', '\bapm\b', 'associate product manager', 'technical product']
+    weak: ['product (operations|strategy|specialist|analyst)', 'product lead']
+  design:
+    sure: ['designer', '\bux\b', '\bui\b', 'user experience']
+    listed: ['(product|ux|ui|visual|interaction|web|graphic|brand|service|content) designer', '\bux\b', 'user (experience|interface)', 'user research', 'design systems?']
+    weak: ['designer', 'creative', 'illustrat', 'motion']
+  program:
+    sure: ['(program|project|delivery) manager', 'scrum master']
+    listed: ['(program|project|delivery) manager', '\btpm\b', 'scrum master', 'agile coach', 'project (coordinator|management)', 'program management']
+    weak: ['project', 'program', 'chief of staff']
+  solutions:
+    sure: ['solutions? (engineer|architect|consultant)', 'sales engineer', 'support engineer', 'customer engineer', 'forward[- ]deployed']
+    listed: ['solutions? (engineer|architect|consultant)', 'sales engineer', 'pre-?sales', 'customer (solutions?|success|support)? ?engineer', 'support engineer', 'implementation (engineer|consultant|specialist)', 'field (engineer|application)', 'technical account manager', 'forward[- ]deployed', 'developer (advocate|relations)', 'technical support']
+    weak: ['implementation', 'technical (consultant|specialist)', 'professional services', 'integration']
+  marketing:
+    sure: ['marketing', 'content', '\bseo\b', 'brand']
+    listed: ['marketing', '\bseo\b', 'content (strateg|market|manager|writer|specialist)', 'copywrit', 'social media', 'communications', 'brand manager', 'growth (manager|marketing|lead)']
+    weak: ['brand', 'campaign', 'community', '\bcontent\b']
+  sales:
+    sure: ['sales', 'account (executive|manager)', 'business development', '\b[bs]dr\b']
+    listed: ['\bsales\b', 'account (executive|manager|director)', 'business development', '\b[bs]dr\b', 'partnerships?', 'customer success']
+    weak: ['partner', 'revenue', 'go[- ]to[- ]market']
+  finance:
+    sure: ['financ', 'account(ant|ing)', '\bfp&a\b', 'audit']
+    listed: ['financ', 'accountant', 'accounting', '\bfp&a\b', 'audit', 'controller', 'treasury', '\btax\b', 'investment', '(credit|risk|pricing) analyst']
+    weak: ['analyst', 'valuation', 'billing', 'payroll']
+  people:
+    sure: ['recruit', 'human resources', '\bhr\b', 'talent']
+    listed: ['recruit', 'human resources', '\bhr\b', 'talent (acquisition|partner|management)', '\bsourcer\b', 'people (partner|operations)', 'compensation', 'learning (and|&) development']
+    weak: ['people', 'benefits', 'culture', 'onboarding']
+  operations:
+    sure: ['operations', 'supply chain', 'logistics', 'procurement']
+    listed: ['operations (manager|associate|analyst|specialist|coordinator)', 'business operations', 'supply (chain|planning)', 'logistics', 'procurement', '\bbuyer\b', '\bplanner\b', 'strategy (and|&) operations']
+    weak: ['operations', 'coordinator', 'fulfil?lment', 'strategy']
+
+blockers:
+  - why: business development or sales
+    packs: [sales, solutions]
+    hard: ['account (executive|exec|director|representative|owner|strategist)', '\bbdr\b', '\bsdr\b', 'business development', 'inside sales', 'sales (executive|representative|manager|director|development)']
+    soft: ['account (manager|associate)', '\bexec\b', '\bsales\b', 'customer success', '\brepresentative\b', '\bpartner (manager|success|engineer)', 'enterprise (act|account)', '\bpromoter\b', 'business partner']
+  - why: customer-facing engineering or support
+    packs: [solutions]
+    hard: ['sales engineer']
+    soft: ['solutions? (engineer|architect|consultant|specialist|area)', 'pre-?sales', 'field (engineer|service|applications)', 'professional services', 'consulting (engineer|consultant)',
+           'technical account', 'customer (engineer|solutions?|support|service|experience|operations)', 'it support', 'help ?desk', 'support (engineer|associate|specialist|technician|analyst)', 'technical support', 'data center operations', 'network implementation', 'implementation engineer']
+  - why: recruiting or people
+    packs: [people]
+    hard: ['recruit(er|ing|ment)', 'talent acquisition', '\bsourcer\b']
+    soft: ['recruit', 'talent (partner|sourc)', '\bhr\b', 'human resources', 'people (partner|operations|business)', '(compensation|talent|people) analyst']
+  - why: design
+    packs: [design]
+    hard: ['\bdesigner\b']
+    soft: ['graphic design', '\bindustrial design']
+  - why: product management
+    packs: [product]
+    soft: ['product (manager|owner|management)']
+  - why: project or program management
+    packs: [program]
+    soft: ['(program|project) manager', '(project|program) analyst', '\bcoordinator\b']
+  - why: marketing or writing
+    packs: [marketing]
+    soft: ['marketing', 'copywrit', '\bwriter\b', '\binterpreter\b']
+  - why: finance or accounting
+    packs: [finance]
+    soft: ['\baccountant\b', 'accounting', '\bfinancial\b', '\bfinance\b', '(financial|risk|credit|pricing|finance) analyst', '\baudit(or)?\b']
+  - why: business analysis
+    packs: [data_analyst, operations]
+    soft: ['(business|operations?|policy|strategy|strategic|insights?|sales|marketing) analyst', 'business (operations|intelligence|strategy|consult)']
+  - why: operations or supply chain
+    packs: [operations]
+    soft: ['\bplanner\b', 'supply (chain|demand|planning)', 'procurement', '\bbuyer\b', 'logistics', 'material handling', 'fulfil?lment', 'warehouse', 'operations (engineer|associate|specialist|manager)', 'administrative', '\bassociate (director|partner)\b']
+  - why: legal, compliance, teaching or facilities
+    packs: []
+    soft: ['\blegal\b', '\bcounsel\b', 'paralegal', '\bmaintenance\b', 'store security', 'loss prevention', '\bwellness\b', '\bcompliance\b', '\binstructor\b', '\bteacher\b', '\btutor\b',
+           '\bhvac\b', '\bfacilit(y|ies)\b', 'safety engineer', 'product safety', '\bnurse\b', '\bphysician\b', '\bdriver\b']
+  - why: security only
+    packs: [security]
+    soft: ['security (engineer|analyst|architect|researcher|operations|consultant|specialist|risk|program|response|assurance|compliance|governance)', 'cyber', '\bdetection (engineer|and response)',
+           'threat (intel|hunt|research|detection|analyst|model)', '\bsoc analyst', 'penetration', 'pen ?test', 'red team', 'blue team', 'incident response', 'vulnerabilit', '\bgrc\b', '\bciso\b',
+           '\bappsec\b', 'application security', 'product security', '\bsecops\b', 'identity (and|&) access', '\biam (engineer|analyst)', 'malware', 'forensic', '\bprivacy engineer', 'trust and safety', 'fraud (analyst|investigat)']
+    quiet: true     # beside a software word the job stays without a flag ("Software Engineer, Security")
+  - why: chip, RF or hardware work
+    packs: [hardware]
+    # on one of these teams a soft word drops the job even beside a software word, and a weak title is dropped too
+    team: ['hardware', '\basics?\b', 'silicon', '\banalog', 'electrical', '\brf\b', 'mechanical', 'manufactur', 'facilities', 'fulfil?lment', 'maintenance']
+    hard: ['firmware', '\bfpga\b', '\basic\b', '\brtl\b', '\bbsp\b', '\bpcb\b', '\banalog', 'electrical engineer', 'mechanical engineer', 'design verification', '\bdv engineer', 'physical design',
+           '\btechnician\b', 'manufacturing (?!systems|software|execution)', '\bmixed[- ]signal', 'layout engineer', '\bphotonic', '\brf\b', 'hardware engineer', 'silicon engineer', '\betch', 'lithograph', '\bwafer', 'deposition',
+           'thin[- ]?film', '\bhbm\b', '\bdram\b', '\bnand\b', 'circuit design', 'memory design', 'device engineer', 'failure analysis', '\bcmp\b', '\bdiffusion\b', '\bdsp\b', '\bcdc\b', '\brdc\b', '\blec\b',
+           'logic equivalence', '\bdft\b', '\bpll\b', '\bsipi\b', '\bemir\b', '\beda\b', '\bphy\b', '\bserdes\b', '\bvlsi\b', '\bcmos\b', '\bspice\b', 'verilog', '\bvhdl\b', '\buvm\b', 'tape-?out',
+           'clock domain', 'timing closure', 'place (and|&) route', 'standard cell', '\bpower integrity', 'signal integrity', '\btransistor', '\bantenna', '\bmodem\b', 'baseband', 'cryogenic', 'logic design',
+           '\bcpu (design|logic|physical|verification|rtl|power|timing|implementation|performance modeling|architect)', '\bgpu (design|physical|verification|rtl|integration|implementation)',
+           '\bsoc\b.{0,20}(design|physical|power|fe|be|implementation|integration|verification|dft|timing|architect)', '\bnpu (design|physical|verification)', 'design (for|of) (test|manufactur)', '(functional|design) verification (engineer|lead)']
+    soft: ['\bembedded\b', '\bhardware\b', '\bverification\b', '\bsilicon\b', '\bvalidation engineer', 'process (integration |development |equipment |control )?engineer', 'process integration', 'equipment engineer',
+           '\bbulk gas\b', 'gas operations', '\byield\b', '\bfab\b', 'chemical engineer', 'packaging engineer', 'power electronics', 'propulsion', '\bbattery\b', '\bdrone\b', '\bemulation\b', '\bcad\b', '\becad\b',
+           '\belectrical\b', '\blow voltage\b', '\bhigh voltage\b', 'product lifecycle engineer', '\bpower systems?\b', '\binstrumentation\b', 'power generation', '\butilities\b', '\baudio (systems?|engineer|hardware|design)',
+           'product development engineer', '\binterposer\b', 'quantum (error|processor|chip|device|hardware)', 'semiconductor', '\bcircuit', '\bthermal\b', '\bacoustic', '\boptical\b',
+           '\bcamera (engineer|hardware|module|calibration)', 'display (technology|engineer)', '\bsensor (engineer|design|integration)', '\bwireless\b', '\bcellular\b', '\bwi-?fi (phy|hardware|silicon|test)',
+           '\bbluetooth (phy|hardware|silicon)', '\bboard (product|design|bring-?up|test|engineer)', '\bpackage (design|engineer|integration)', '(?<!site )(?<!service )\breliability (and quality )?engineer',
+           '\bquality engineer', '\bstructural\b', '\bmechanical\b', '\btest engineer\b', '\bsystems? validation', 'equipment (development|engineer|support)', '\bprocess engineer', '\bmanufactur', '\bmetrology',
+           '\bdevice (physics|engineer)', '\bpower (analysis|modeling|engineer)', '\bfloorplan']

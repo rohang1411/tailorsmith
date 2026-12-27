@@ -1,0 +1,16 @@
+# your own files never go into this repository
+/workspace/
+/examples/*/data/
+/examples/*/resumes/
+/examples/*/profile/keyword_bank.md
+google-service-account*.json
+.private-patterns
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+.DS_Store
